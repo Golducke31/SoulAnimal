@@ -17,6 +17,7 @@ var _attr_labels: Dictionary = {}
 var _attr_buttons: Dictionary = {}
 var _derived: Label
 var _weapon: Label
+var _abilities: Label
 
 
 func _ready() -> void:
@@ -80,6 +81,9 @@ func _ready() -> void:
 	col.add_child(_derived)
 	_weapon = _label("", 15, Color("7a4a22"))
 	col.add_child(_weapon)
+	_abilities = _label("", 14, Color("2e6b5e"))
+	_abilities.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(_abilities)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	col.add_child(row)
@@ -123,3 +127,17 @@ func refresh() -> void:
 		build.crit_chance(w) * 100.0, build.crit_mult(), build.rare_drop_mult(), build.special_power(),
 	]
 	_weapon.text = "Arma: %s  (%s)" % [w.display_name, w.id]
+	# Fase 3: 2 Abilities equipables, estado actual y combinaciones.
+	var am: SHAbilityStateMachine = game.get("ability_machine")
+	if am != null:
+		var a_name := am.slot_a.display_name if am.slot_a != null else "—"
+		var b_name := am.slot_b.display_name if am.slot_b != null else "—"
+		var combos: Array[String] = []
+		for c: Dictionary in am.available_combos():
+			var ca: SHAbilityData = c.get("ability")
+			if ca != null:
+				combos.append(ca.display_name)
+		var combo_txt := ", ".join(combos) if not combos.is_empty() else "ninguna"
+		_abilities.text = "Abilities: A=%s · B=%s  |  Estado: %s  |  Combos: %s\nH+J ataque fuerte · F guardia · S+Espacio Salto Alto" % [
+			a_name, b_name, am.current_state, combo_txt
+		]

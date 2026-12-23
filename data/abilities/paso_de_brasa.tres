@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SHAbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "paso_de_brasa"
+display_name = "Paso de Brasa"
+slot = 0
+kind = 2
+input_action = "sh_innate"
+state_id = "innate"
+combine_with = "tajo_de_la_cazadora"
+combined_ability_id = "embestida_de_colmillo"
+cooldown = 5.0
+key_pose = ""

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SHAbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "retirada_del_zorro"
+display_name = "Retirada del Zorro"
+slot = 1
+kind = 3
+input_action = "sh_dash"
+state_id = "backroll"
+combine_with = ""
+combined_ability_id = ""
+cooldown = 2.0
+key_pose = ""

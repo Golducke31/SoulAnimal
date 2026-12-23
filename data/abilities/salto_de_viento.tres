@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SHAbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "salto_de_viento"
+display_name = "Salto de Viento"
+slot = 0
+kind = 0
+input_action = "salto"
+state_id = "jump"
+combine_with = "agacharse"
+combined_ability_id = "salto_alto"
+cooldown = 0.0
+key_pose = ""

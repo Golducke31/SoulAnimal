@@ -115,6 +115,30 @@ def weapon_class(key, display, cls_enum, base, spd, reach, weak, strong, st_id):
     write(ROOT / "data" / "weapon_classes" / f"{key}.tres", t)
 
 
+# Fase 3: habilidades equipables (2 slots) + combinaciones.
+# (id, display, slot, kind, input_action, state_id, combine_with, combined_id, cooldown, key_pose)
+ABILITIES = [
+    ("paso_de_brasa", "Paso de Brasa", 0, 2, "sh_innate", "innate", "tajo_de_la_cazadora", "embestida_de_colmillo", 5.0, ""),
+    ("salto_de_viento", "Salto de Viento", 0, 0, "salto", "jump", "agacharse", "salto_alto", 0.0, ""),
+    ("tajo_de_la_cazadora", "Tajo de la Cazadora", 1, 2, "sh_weapon", "weapon_skill", "", "", 4.4, ""),
+    ("rodar_de_niebla", "Rodar de Niebla", 1, 0, "sh_dash", "dash", "", "", 1.5, ""),
+    ("guardia_de_raiz", "Guardia de Raíz", 1, 1, "sh_guard", "guard", "", "", 0.0, ""),
+    ("agacharse", "Agacharse", 1, 1, "sh_crouch", "crouch", "", "", 0.0, ""),
+    ("embestida_de_colmillo", "Embestida de Colmillo", 1, 3, "sh_innate", "lunge", "", "", 6.0, ""),
+    ("retirada_del_zorro", "Retirada del Zorro", 1, 3, "sh_dash", "backroll", "", "", 2.0, ""),
+    ("salto_alto", "Salto Alto", 0, 3, "salto", "high_jump", "", "", 0.0, "haniko_salto_subida"),
+]
+
+
+def ability(aid, display, slot, kind, action, state_id, combine_with, combined_id, cooldown, key_pose):
+    t = res_header("SHAbilityData", "ability_data.gd")
+    t += f'id = "{aid}"\ndisplay_name = "{display}"\nslot = {slot}\nkind = {kind}\n'
+    t += f'input_action = "{action}"\nstate_id = "{state_id}"\n'
+    t += f'combine_with = "{combine_with}"\ncombined_ability_id = "{combined_id}"\n'
+    t += f"cooldown = {cooldown}\nkey_pose = \"{key_pose}\"\n"
+    write(ROOT / "data" / "abilities" / f"{aid}.tres", t)
+
+
 def loot(name, guaranteed, entries):
     # entries: list of (item_id, weight, min, max, xp)
     steps = 2 + len(entries)
@@ -152,6 +176,10 @@ def main():
     # 11 clases canónicas de Legend of Mana con combos débil/fuerte y ST.
     for entry in COMBO_CLASSES:
         weapon_class(*entry)
+
+    # Fase 3: habilidades equipables y combinaciones.
+    for entry in ABILITIES:
+        ability(*entry)
 
     loot("rabbit_loot", 8, [("xp_crystal", 10, 1, 2, 6), ("rare_shard", 2, 1, 1, 14)])
     loot("boar_loot", 14, [("xp_crystal", 10, 2, 3, 8), ("rare_shard", 3, 1, 1, 20)])

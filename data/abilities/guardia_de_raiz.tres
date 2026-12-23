@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SHAbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "guardia_de_raiz"
+display_name = "Guardia de Raíz"
+slot = 1
+kind = 1
+input_action = "sh_guard"
+state_id = "guard"
+combine_with = ""
+combined_ability_id = ""
+cooldown = 0.0
+key_pose = ""

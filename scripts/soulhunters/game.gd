@@ -89,6 +89,8 @@ var mode: SHGameModeConfig = null
 var build: SHCharacterBuild = null
 var current_weapon_data: SHWeaponData = null
 var weapon_class_data: SHWeaponData = null
+var ability_machine: SHAbilityStateMachine = null
+var guard_active: bool = false
 var director: SHEncounterDirector = null
 var sfx: SHSfxManager = null
 var stats_panel: SHStatsPanel = null
@@ -316,6 +318,16 @@ func _init_progression() -> void:
 	sfx = SHSfxManager.new()
 	sfx.name = "SfxManager"
 	add_child(sfx)
+	# Fase 3: máquina de 2 Abilities equipables + combinaciones.
+	ability_machine = SHAbilityStateMachine.new()
+	ability_machine.name = "AbilityStateMachine"
+	add_child(ability_machine)
+	ability_machine.equip(SHAbilityData.Slot.A, SHAbilityData.for_id("paso_de_brasa"))
+	ability_machine.equip(SHAbilityData.Slot.B, SHAbilityData.for_id("tajo_de_la_cazadora"))
+	ability_machine.state_changed.connect(func(_from: String, to: String) -> void:
+		if stats_panel != null and stats_panel.visible:
+			stats_panel.refresh()
+	)
 
 
 func _build_stats_and_victory(root: Control) -> void:
@@ -1590,6 +1602,18 @@ func _handle_input(delta: float) -> void:
 	var innate_pressed := Input.is_action_just_pressed("sh_innate")
 	var weapon_pressed := Input.is_action_just_pressed("sh_weapon")
 	var especial_pressed := Input.is_action_just_pressed("sh_especial") or especial_buffer > 0.0
+	# Fase 3: Guardia de Raíz (F mantenido) y Agacharse (S mantenido).
+	guard_active = Input.is_action_pressed("sh_guard") and dash_time <= 0.0
+	var crouch_active := Input.is_action_pressed("sh_crouch") and guard_active
+	if ability_machine != null:
+		if guard_active:
+			ability_machine.set_state("guard")
+		elif crouch_active:
+			ability_machine.set_state("crouch")
+		elif ability_machine.current_state in ["guard", "crouch"]:
+			ability_machine.set_state("idle")
+	if crouch_active and player != null:
+		player.play_pose("guard", 0.12)
 	if salto_pressed:
 		jump_buffer = JUMP_BUFFER
 	if ataque_pressed:
@@ -1669,7 +1693,16 @@ func _handle_input(delta: float) -> void:
 		if can_act and jump_buffer > 0.0:
 			jump_buffer = 0.0
 			_cancel_for_new_action()
-			_start_jump(direction)
+			# Fase 3: Salto + Agacharse = Salto Alto (combinación de movimiento).
+			var high_jump := false
+			if Input.is_action_pressed("sh_crouch"):
+				var salto_alto := SHAbilityData.for_id("salto_alto")
+				if salto_alto != null:
+					high_jump = true
+					if ability_machine != null:
+						ability_machine.set_state(salto_alto.state_id)
+						ability_machine.ability_triggered.emit(salto_alto.id, salto_alto.display_name)
+			_start_jump(direction, high_jump)
 		elif can_act and dash_buffer > 0.0 and dash_cd <= 0.0:
 			dash_buffer = 0.0
 			_cancel_for_new_action()
@@ -2295,12 +2328,15 @@ func _cancel_for_new_action() -> void:
 		_cancel_weapon_skill()
 
 
-func _start_jump(direction: Vector2) -> void:
+func _start_jump(direction: Vector2, high_jump: bool = false) -> void:
 	if player == null or not is_instance_valid(player) or player.en_el_aire:
 		return
 	player.en_el_aire = true
 	player.z_height = maxf(player.z_height, 0.5)
-	player.z_vel = VEL_SALTO
+	# Fase 3: Salto Alto eleva la velocidad inicial (~1.35x, ápice ~1.8x).
+	player.z_vel = VEL_SALTO * (1.35 if high_jump else 1.0)
+	if high_jump:
+		_spawn_floating_text(player.position + Vector2(0.0, -112.0), "Salto Alto", Color("7fe5cf"), 15)
 	player.air_anim_frame = 0
 	player.key_pose_name = "haniko_salto_subida"
 	player.visual_squash = Vector2(0.86, 1.15)
@@ -3148,6 +3184,11 @@ func _spawn_hit_burst(pos: Vector2, big: bool) -> void:
 func _use_innate() -> void:
 	var char_id := SHState.current_character()
 	var def: Dictionary = SHData.CHARACTERS[char_id]
+	# Fase 3: dispara la habilidad del slot A (o la combinación A+B si procede).
+	var trigger := ability_machine.trigger_action("sh_innate") if ability_machine != null else {}
+	var combo_name := str(trigger.get("combo_name", ""))
+	if not combo_name.is_empty():
+		_spawn_floating_text(player.position + Vector2(0.0, -112.0), combo_name, Color("7fe5cf"), 16)
 	innate_cd = float(def.innate_cooldown)
 	player.play_pose("impact", 0.32)
 	camera_shake = maxf(camera_shake, 4.0)
@@ -3174,6 +3215,11 @@ func _use_weapon_skill() -> void:
 	if not SHData.WEAPONS.has(weapon_id):
 		weapon_id = WEAPON_IDS[0]
 	var weapon: Dictionary = SHData.WEAPONS[weapon_id]
+	# Fase 3: dispara la habilidad del slot B (o la combinación si procede).
+	var trigger := ability_machine.trigger_action("sh_weapon") if ability_machine != null else {}
+	var combo_name := str(trigger.get("combo_name", ""))
+	if not combo_name.is_empty():
+		_spawn_floating_text(player.position + Vector2(0.0, -112.0), combo_name, Color("7fe5cf"), 16)
 	weapon_cd = float(weapon.skill_cooldown)
 	_add_brasa(BRASA_L)
 	var boosted := ember_edge_timer > 0.0
@@ -3278,6 +3324,12 @@ func _dash(direction: Vector2) -> void:
 		dash_direction = direction.normalized()
 	else:
 		dash_direction = Vector2(player.facing, 0.0)
+	# Fase 3: Rodar de Niebla (slot B) o Retirada del Zorro si se combina.
+	if ability_machine != null:
+		var trigger := ability_machine.trigger_action("sh_dash")
+		var combo_name := str(trigger.get("combo_name", ""))
+		if not combo_name.is_empty():
+			_spawn_floating_text(player.position + Vector2(0.0, -112.0), combo_name, Color("7fe5cf"), 16)
 	dash_time = 0.16
 	dash_cd = 1.5 * (build.dash_cd_mult() if build != null else 1.0)
 	player.invuln = maxf(player.invuln, 0.24)
@@ -3590,6 +3642,17 @@ func _apply_enemy_hit(
 	if player.invuln > 0.0:
 		return false
 	var mitigated := amount * (1.0 - build.mitigation()) if build != null else amount
+	# Fase 3: Guardia de Raíz reduce el daño entrante y no aplica knockback.
+	var guarding := guard_active and dash_time <= 0.0
+	if guarding:
+		mitigated *= 0.45
+		var dealt_guard := player.take_damage(mitigated, enemy)
+		if dealt_guard > 0.0:
+			player.invuln = maxf(player.invuln, IFRAMES_TRAS_GOLPE * 0.6)
+			_add_brasa(BRASA_DANO * 1.5)
+			_spawn_floating_text(player.position + Vector2(0.0, -90.0), "GUARDIA", Color("7fe5cf"), 14)
+			_spawn_fx(player.position + Vector2(0.0, -34.0), "ring", Color("7fe5cf"), 0.28, 8.0, 44.0)
+		return dealt_guard > 0.0
 	var dealt := player.take_damage(mitigated, enemy)
 	if dealt <= 0.0:
 		return false

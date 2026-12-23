@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SHAbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "rodar_de_niebla"
+display_name = "Rodar de Niebla"
+slot = 1
+kind = 0
+input_action = "sh_dash"
+state_id = "dash"
+combine_with = ""
+combined_ability_id = ""
+cooldown = 1.5
+key_pose = ""

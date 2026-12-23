@@ -408,6 +408,8 @@ static func setup_input() -> void:
 		# J ataca; Espacio queda reservado para el salto real de Haniko.
 		"sh_attack": [KEY_J],
 		"sh_heavy": [KEY_H],
+		"sh_guard": [KEY_F],
+		"sh_crouch": [KEY_S],
 		"salto": [KEY_SPACE],
 		"sh_innate": [KEY_K, KEY_Q],
 		"sh_weapon": [KEY_L, KEY_E],

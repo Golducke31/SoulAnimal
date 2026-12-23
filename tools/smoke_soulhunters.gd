@@ -236,6 +236,37 @@ func _initialize() -> void:
 		_check(cls_data.strong_combo[0].is_heavy and cls_data.strong_combo[0].damage_mult > 1.0, "El ataque fuerte de %s no es más potente" % class_keys[cls_i])
 		st_seen[cls_data.st_id()] = true
 	_check(st_seen.size() >= 10, "Faltan Técnicas Especiales únicas por clase (%d)" % st_seen.size())
+	# Fase 3: State Machine de 2 Abilities equipables + combinaciones.
+	var am: SHAbilityStateMachine = game.ability_machine
+	_check(am != null, "Falta SHAbilityStateMachine")
+	_check(am.slot_a != null and am.slot_b != null, "Deben haber 2 Abilities equipadas")
+	_check(am.slot_a.id == "paso_de_brasa" and am.slot_b.id == "tajo_de_la_cazadora", "Slots A/B por defecto incorrectos")
+	_check(am.available_combos().size() >= 1, "No hay combinaciones disponibles con los slots equipados")
+	# Combinación A+B: activar K (innate) y luego L (weapon) dentro de la ventana.
+	am._clock = 10.0
+	am.set_state("idle")
+	var a_trig: Dictionary = am.trigger_action("sh_innate")
+	_check(not bool(a_trig.get("combo", false)), "La primera habilidad no debe activar combo")
+	var b_trig: Dictionary = am.trigger_action("sh_weapon")
+	_check(bool(b_trig.get("combo", false)), "A+B no disparó la combinación Embestida de Colmillo")
+	var merged: SHAbilityData = b_trig.get("ability")
+	_check(merged != null and merged.id == "embestida_de_colmillo", "La combinación A+B resolvió a %s" % (merged.id if merged != null else "null"))
+	_check(am.current_state == "lunge", "El estado tras la combinación A+B no es lunge")
+	# Combo simultáneo Salto + Agacharse = Salto Alto.
+	am.set_state("idle")
+	var high := SHAbilityData.for_id("salto_alto")
+	_check(high != null and high.state_id == "high_jump", "Falta el resource Salto Alto")
+	# Guardia de Raíz reduce el daño recibido.
+	game.guard_active = true
+	player.invuln = 0.0
+	var hp_before_guard: float = player.hp
+	game._apply_enemy_hit(null, 20.0, Vector2.ZERO)
+	var guard_dmg: float = hp_before_guard - player.hp
+	game.guard_active = false
+	player.invuln = 0.0
+	_check(guard_dmg > 0.0 and guard_dmg < 20.0 * (1.0 - game.build.mitigation()), "Guardia de Raíz no mitigó el daño (%.2f)" % guard_dmg)
+	player.hp = player.max_hp
+	am.set_state("idle")
 	_check(game.current_weapon_data != null, "No se cargó SHWeaponData del arma equipada")
 	_check(game.weapon_class_data != null, "No se cargó la clase del arma equipada")
 	_check(player.weapon_data != null, "SHActor no recibió weapon_data")

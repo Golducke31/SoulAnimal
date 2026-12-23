@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SHAbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "tajo_de_la_cazadora"
+display_name = "Tajo de la Cazadora"
+slot = 1
+kind = 2
+input_action = "sh_weapon"
+state_id = "weapon_skill"
+combine_with = ""
+combined_ability_id = ""
+cooldown = 4.4
+key_pose = ""
