@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SHWeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "hacha_str_vit"
+display_name = "Hacha de raiz"
+category = 1
+base_damage = 26
+attack_speed_mult = 0.8
+crit_bonus = 0.0
+scale_str = 1.4
+scale_vit = 0.8
+scale_agi = 0.0
+scale_lck = 0.0
+scale_sol = 0.0

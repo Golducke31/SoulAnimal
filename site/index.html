@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="manus-game-loading-screen" content="1">
+  
+  
+  
+
+
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    html, body, #canvas { width: 100%; height: 100%; height: 100dvh; margin: 0; }
+    html, body { overflow: hidden; overscroll-behavior: none; background: #263835; color: #fff3d5; }
+    #canvas { display: block; outline: none; touch-action: none; }
+    #safe-area-probe { position: fixed; visibility: hidden; pointer-events: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+    #loading { position: fixed; inset: 0; box-sizing: border-box; display: grid; align-content: center; justify-items: center; gap: 16px; padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); background: radial-gradient(ellipse at 50% 35%, #596d61 0%, #354a43 40%, #263835 100%); text-align: center; }
+    #loading[hidden], [hidden] { display: none; }
+    #sigil { width: 62px; height: 62px; display: grid; place-items: center; border: 1px solid #e2c38f99; border-radius: 20px; color: #e2c38f; font-size: 34px; }
+    h1 { max-width: min(720px, 94vw); margin: 0; font-size: clamp(26px, 6vw, 48px); line-height: 1.08; letter-spacing: .015em; overflow-wrap: anywhere; }
+    #loading-status, #loading-notice { max-width: min(520px, 90vw); margin: 0; line-height: 1.5; color: #dfd3bf; }
+    progress { width: min(340px, 78vw); height: 8px; border: 0; border-radius: 99px; overflow: hidden; accent-color: #e2c38f; background: #ffffff30; }
+    progress::-webkit-progress-bar { border-radius: 99px; background: #ffffff30; }
+    progress::-webkit-progress-value { border-radius: 99px; background: #e2c38f; }
+    progress::-moz-progress-bar { border-radius: 99px; background: #e2c38f; }
+    button { min-height: 44px; padding: 10px 24px; border: 1px solid #e2c38f; border-radius: 10px; background: #263835; color: #fff3d5; font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #fff3d5; outline-offset: 4px; }
+    .hint { color: #dfd3bf; font-size: 13px; }
+    @media (prefers-reduced-motion: no-preference) { #sigil { animation: breathe 2.8s ease-in-out infinite alternate; } @keyframes breathe { to { transform: translateY(-3px); box-shadow: 0 0 24px #e2c38f35; } } }
+    @media (max-height: 480px) { #loading { gap: 8px; } #sigil { width: 42px; height: 42px; font-size: 25px; } h1 { font-size: clamp(20px, 4vw, 30px); } }
+  </style>
+<!-- manus:game-sharing:start -->
+<title>SoulAnimal: Hunters</title>
+<link rel="icon" type="image/png" href="./share/f4937281fa212bdf79009469192a2e6c856965208a6afa202b5dfd139c2458d6.png">
+<link rel="apple-touch-icon" href="./share/f4937281fa212bdf79009469192a2e6c856965208a6afa202b5dfd139c2458d6.png">
+<meta name="description" content="Prototipo de aventura 2D lateral con escenarios parallax y criaturas originales.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SoulAnimal: Hunters">
+<meta property="og:description" content="Prototipo de aventura 2D lateral con escenarios parallax y criaturas originales.">
+<meta property="og:url" content="https://soulhunt-xxxp7fh3.manus.game/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SoulAnimal: Hunters">
+<meta name="twitter:description" content="Prototipo de aventura 2D lateral con escenarios parallax y criaturas originales.">
+<!-- manus:game-sharing:end -->
+</head>
+<body>
+  <div id="safe-area-probe" aria-hidden="true"></div>
+  <canvas id="canvas" tabindex="0">Este navegador no puede mostrar el juego.</canvas>
+  <section id="loading" role="status" aria-live="polite">
+    <div id="sigil" aria-hidden="true">✦</div>
+    <h1 id="game-title"></h1>
+    <p id="loading-status">Cargando…</p>
+    <progress id="loading-progress" aria-label="Progreso de carga"></progress>
+    <p id="loading-notice" hidden></p>
+    <button id="loading-retry" type="button" hidden>Reintentar</button>
+    <p class="hint">Una nueva aventura comienza en el bosque.</p>
+    <noscript>Se necesita JavaScript para iniciar este juego.</noscript>
+  </section>
+  <script>(function(){var R={"index.wasm":"/manus-storage/public/game/sha256/fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0.wasm","index.pck":"/manus-storage/public/game/sha256/e06a4a92a00609e2a9f2be9b505b3fc4965a9bea5607d546308d1cb5684e2988.pck"};var f=window.fetch.bind(window);window.fetch=function(i,o){var u=typeof i==="string"?i:(i&&i.url)||"";var b=u.split("?")[0].split("/").pop();return R[b]?f(R[b],o):f(i,o)};})();</script>
+<script>
+    (() => {
+      const probe = document.getElementById('safe-area-probe');
+      const canvas = document.getElementById('canvas');
+      const syncSafeInsets = () => {
+        const style = probe ? getComputedStyle(probe) : null;
+        const rect = canvas?.getBoundingClientRect?.();
+        window.__manusSafeInsets = {
+          left: style ? parseFloat(style.paddingLeft) || 0 : 0,
+          top: style ? parseFloat(style.paddingTop) || 0 : 0,
+          right: style ? parseFloat(style.paddingRight) || 0 : 0,
+          bottom: style ? parseFloat(style.paddingBottom) || 0 : 0,
+          cssWidth: rect?.width > 0 ? rect.width : (window.innerWidth || 1),
+          cssHeight: rect?.height > 0 ? rect.height : (window.innerHeight || 1),
+          dpr: window.devicePixelRatio || 1,
+          touch: Boolean(window.matchMedia && (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(any-hover: none)').matches))
+        };
+      };
+      syncSafeInsets();
+      window.addEventListener('resize', syncSafeInsets);
+      window.addEventListener('orientationchange', syncSafeInsets);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncSafeInsets);
+        window.visualViewport.addEventListener('scroll', syncSafeInsets);
+      }
+      const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":4207312,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+      const threads = false;
+      const loading = document.getElementById('loading');
+      const status = document.getElementById('loading-status');
+      const progress = document.getElementById('loading-progress');
+      const notice = document.getElementById('loading-notice');
+      const retry = document.getElementById('loading-retry');
+      document.getElementById('game-title').textContent = document.title;
+      document.documentElement.lang = 'es';
+      const startedAt = performance.now();
+      let lastProgressAt = startedAt;
+      let downloadedBytes = 0;
+      let failed = false;
+      let ready = false;
+      retry.addEventListener('click', () => window.location.reload());
+      const stopObserving = () => {
+        clearInterval(watch);
+        window.removeEventListener('error', onWindowError);
+        window.removeEventListener('unhandledrejection', onUnhandledRejection);
+      };
+      const fail = (error) => {
+        if (failed || ready) return;
+        failed = true;
+        stopObserving();
+        console.error('[game-loading] Falló el inicio', error);
+        loading.hidden = false;
+        status.textContent = 'No se pudo cargar el juego. Comprueba la conexión e inténtalo de nuevo.';
+        progress.hidden = true;
+        notice.hidden = true;
+        retry.hidden = false;
+      };
+      const onWindowError = (event) => fail(event.error || new Error('Error al iniciar Godot'));
+      const onUnhandledRejection = (event) => fail(event.reason || new Error('Error al iniciar Godot'));
+      const updateNotice = () => {
+        if (failed || ready || performance.now() - startedAt < 30000) return;
+        notice.hidden = false;
+        retry.hidden = false;
+        notice.textContent = performance.now() - lastProgressAt >= 30000
+          ? 'No hay progreso reciente. Puedes seguir esperando o volver a intentarlo.'
+          : 'La carga está tardando. Puedes seguir esperando o volver a intentarlo.';
+      };
+      const watch = setInterval(updateNotice, 1000);
+      window.addEventListener('error', onWindowError);
+      window.addEventListener('unhandledrejection', onUnhandledRejection);
+      const onProgress = (current, total) => {
+        if (failed || ready) return;
+        if (Number.isFinite(current) && current > downloadedBytes) {
+          downloadedBytes = current;
+          lastProgressAt = performance.now();
+        }
+        updateNotice();
+        if (!Number.isFinite(total) || total <= 0 || !Number.isFinite(current) || current < 0) {
+          progress.removeAttribute('value');
+          status.textContent = 'Cargando…';
+          return;
+        }
+        progress.max = total;
+        progress.value = Math.min(current, total);
+        status.textContent = current >= total ? 'Iniciando el juego…' : `${Math.floor(current / total * 100)}%`;
+      };
+      const start = async () => {
+        if (failed) return;
+        try {
+          lastProgressAt = performance.now();
+          const missing = Engine.getMissingFeatures({ threads });
+          if (missing.length) throw new Error(`Funciones del navegador ausentes: ${missing.join(', ')}`);
+          const engine = new Engine({ ...config, canvas });
+          await engine.startGame({ onProgress });
+          if (failed) return;
+          ready = true;
+          stopObserving();
+          notice.hidden = true;
+          retry.hidden = true;
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            if (failed) return;
+            loading.hidden = true;
+            if (config['focusCanvas']) canvas.focus();
+          }));
+        } catch (error) {
+          fail(error);
+        }
+      };
+      const script = document.createElement('script');
+      script.src = 'index.js';
+      script.addEventListener('load', start, { once: true });
+      script.addEventListener('error', () => fail(new Error('No se pudo descargar el motor Godot')), { once: true });
+      document.head.appendChild(script);
+    })();
+  </script>
+</body>
+</html>
+

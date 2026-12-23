@@ -1,0 +1,34 @@
+{
+  "animations": {
+    "spin_slash": {
+      "file": "vfx/spin_slash.png",
+      "frames": 4,
+      "fps": 10.0,
+      "loop": false,
+      "cell": [
+        663,
+        526
+      ]
+    },
+    "combo_slashes": {
+      "file": "vfx/combo_slashes.png",
+      "frames": 2,
+      "fps": 13.0,
+      "loop": false,
+      "cell": [
+        648,
+        570
+      ]
+    },
+    "trails_hitburst": {
+      "file": "vfx/trails_hitburst.png",
+      "frames": 2,
+      "fps": 12.0,
+      "loop": false,
+      "cell": [
+        656,
+        612
+      ]
+    }
+  }
+}

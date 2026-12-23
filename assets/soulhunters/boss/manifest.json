@@ -1,0 +1,116 @@
+{
+  "parts": {
+    "head": {
+      "file": "boss/head.png",
+      "size": [
+        375,
+        399
+      ]
+    },
+    "neck": {
+      "file": "boss/neck.png",
+      "size": [
+        233,
+        311
+      ]
+    },
+    "torso": {
+      "file": "boss/torso.png",
+      "size": [
+        501,
+        265
+      ]
+    },
+    "tail": {
+      "file": "boss/tail.png",
+      "size": [
+        180,
+        105
+      ]
+    },
+    "hind_upper_near": {
+      "file": "boss/hind_upper_near.png",
+      "size": [
+        219,
+        444
+      ]
+    },
+    "hind_lower": {
+      "file": "boss/hind_lower.png",
+      "size": [
+        167,
+        484
+      ]
+    },
+    "hind_upper_far": {
+      "file": "boss/hind_upper_far.png",
+      "size": [
+        195,
+        424
+      ]
+    },
+    "front_lower_a": {
+      "file": "boss/front_lower_a.png",
+      "size": [
+        126,
+        488
+      ]
+    },
+    "front_upper_near": {
+      "file": "boss/front_upper_near.png",
+      "size": [
+        219,
+        444
+      ]
+    },
+    "front_lower_b": {
+      "file": "boss/front_lower_b.png",
+      "size": [
+        125,
+        487
+      ]
+    },
+    "front_upper_far": {
+      "file": "boss/front_upper_far.png",
+      "size": [
+        194,
+        424
+      ]
+    },
+    "hind_lower_b": {
+      "file": "boss/hind_lower_b.png",
+      "size": [
+        167,
+        484
+      ]
+    },
+    "armor": {
+      "file": "boss/armor.png",
+      "size": [
+        372,
+        331
+      ]
+    },
+    "collar": {
+      "file": "boss/collar.png",
+      "size": [
+        212,
+        311
+      ]
+    },
+    "ribbons": {
+      "file": "boss/ribbons.png",
+      "size": [
+        165,
+        398
+      ]
+    },
+    "halo": {
+      "file": "boss/halo.png",
+      "size": [
+        367,
+        359
+      ]
+    }
+  }
+}

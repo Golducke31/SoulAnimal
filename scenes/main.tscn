@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cns6bm301yh8f"]
+
+[ext_resource type="Script" uid="uid://b7r0apq2ba7fc" path="res://scripts/soulanimal/prototype.gd" id="1_prototype"]
+
+[node name="SoulAnimalPrototype" type="Control" unique_id=546838540]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_prototype")

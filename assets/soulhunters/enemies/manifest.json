@@ -1,0 +1,20 @@
+{
+  "animations": {
+    "rabbit": {
+      "file": "enemies/rabbit.png",
+      "frames": 2,
+      "cell": [
+        463,
+        356
+      ]
+    },
+    "boar": {
+      "file": "enemies/boar.png",
+      "frames": 2,
+      "cell": [
+        613,
+        417
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SHWeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ballesta_agi"
+display_name = "Ballesta de musgo"
+category = 5
+base_damage = 22
+attack_speed_mult = 0.85
+crit_bonus = 0.08
+scale_str = 0.4
+scale_vit = 0.0
+scale_agi = 1.0
+scale_lck = 0.4
+scale_sol = 0.0

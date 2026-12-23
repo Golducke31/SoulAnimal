@@ -1,0 +1,2 @@
+Source checkpoint: 663c7ff229353519aa8da80540c52bb61f852373
+Editable Godot project with local assets; generated caches and web build output excluded.

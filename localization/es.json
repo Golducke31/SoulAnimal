@@ -1,0 +1,10 @@
+{
+  "app.title": "SoulAnimal: Hunters",
+  "app.subtitle": "AVENTURA 2D · PROTOTIPO VISUAL",
+  "menu.play": "Entrar a la zona de prueba",
+  "hud.zone": "Zona de prueba",
+  "hud.controls": "Mover: A/D o flechas · Esc: menú",
+  "menu.return": "Menú",
+  "loader.loading": "Cargando…",
+  "loader.retry": "Reintentar"
+}

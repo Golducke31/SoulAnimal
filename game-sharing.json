@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 2,
+  "title": "SoulAnimal: Hunters",
+  "description": "Prototipo de aventura 2D lateral con escenarios parallax y criaturas originales.",
+  "defaultCaptions": {},
+  "assets": {
+    "favicon": "assets/soulanimal_icon.png"
+  }
+}

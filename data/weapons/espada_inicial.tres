@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SHWeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "espada_inicial"
+display_name = "Espada de cazadora"
+category = 0
+base_damage = 18
+attack_speed_mult = 1.0
+crit_bonus = 0.05
+scale_str = 1.0
+scale_vit = 0.2
+scale_agi = 0.3
+scale_lck = 0.1
+scale_sol = 0.0

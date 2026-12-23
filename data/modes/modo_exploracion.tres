@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SHGameModeConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/game_mode_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+mode_id = "exploracion"
+max_attack_tokens = 2
+xp_mult = 1.0
+drop_mult = 1.0
+enemy_hp_mult = 1.0
+enemy_dmg_mult = 1.0
+respawn_on_reenter = true
+persistent_progress = true
+use_persistent_build = true

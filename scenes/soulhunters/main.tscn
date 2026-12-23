@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dundsdnmh153n"]
+
+[ext_resource type="Script" uid="uid://pxebl7xpyb8u" path="res://scripts/soulhunters/game.gd" id="1_game"]
+
+[node name="SoulAnimalsHunters" type="Node2D" unique_id=995063533]
+script = ExtResource("1_game")

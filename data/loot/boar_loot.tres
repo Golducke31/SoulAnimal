@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SHLootTable" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/loot_table.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/soulhunters/loot_entry.gd" id="2"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("2")
+item_id = "xp_crystal"
+weight = 10
+min_count = 2
+max_count = 3
+xp_value = 8
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("2")
+item_id = "rare_shard"
+weight = 3
+min_count = 1
+max_count = 1
+xp_value = 20
+
+[resource]
+script = ExtResource("1")
+entries = [SubResource("e0"), SubResource("e1")]
+guaranteed_xp = 14

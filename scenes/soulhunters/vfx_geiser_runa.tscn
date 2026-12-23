@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/vfx_geiser.gd" id="1_geiser"]
+[ext_resource type="Texture2D" path="res://assets/soulhunters/vfx/vfx_onda_pisoton.png" id="2_telegrafo"]
+[ext_resource type="Texture2D" path="res://assets/soulhunters/vfx/vfx_chorro_cascada.png" id="3_columna"]
+
+[node name="VfxGeiserRuna" type="Node2D"]
+script = ExtResource("1_geiser")
+
+[node name="Telegrafo" type="Sprite2D" parent="."]
+texture = ExtResource("2_telegrafo")
+scale = Vector2(0.95, 0.95)
+modulate = Color(0.62, 0.93, 1.0, 0.55)
+
+[node name="Columna" type="Sprite2D" parent="."]
+texture = ExtResource("3_columna")
+position = Vector2(0, -150)
+scale = Vector2(0.85, 0.05)
+modulate = Color(0.82, 0.97, 1.0, 0.0)
+z_index = 1
+
+[node name="Geiser" type="Sprite2D" parent="."]
+scale = Vector2(1.0, 1.0)
+position = Vector2(0, -12)
+z_index = 2

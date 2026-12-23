@@ -1,0 +1,36 @@
+.godot/
+dist/
+node_modules/
+.manus-logs/
+# --- injected at scaffold time (see gitignore.project in the template) ---
+/assets/**/*.png
+/assets/**/*.jpg
+/assets/**/*.jpeg
+/assets/**/*.webp
+/assets/**/*.gif
+/assets/**/*.bmp
+/assets/**/*.svg
+/assets/**/*.ico
+/assets/**/*.ogg
+/assets/**/*.wav
+/assets/**/*.mp3
+/assets/**/*.m4a
+/assets/**/*.mp4
+/assets/**/*.webm
+/assets/**/*.ttf
+/assets/**/*.otf
+/assets/**/*.woff
+/assets/**/*.woff2
+
+!site/**
+
+# --- SoulAnimal: Hunters runtime art is part of the game, commit it ---
+!assets/soulhunters/**/*.png
+!assets/soulanimals/**/*.png
+!assets/soulanimal_icon.png
+!assets/soulhunters/**/*.json
+!tools/shots/**/*.png
+docs/ENTREGABLE_ASSETS_SOULANIMAL.zip
+.workbuddy-ai/backups/
+
+# Template fonts (subset WOFF2) restore from assets.lock.json like other media.

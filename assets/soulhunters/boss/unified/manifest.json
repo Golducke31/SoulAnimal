@@ -1,0 +1,79 @@
+{
+  "cuerpo_base": {
+    "file": "boss/unified/cuerpo_base.png",
+    "size": [
+      206,
+      260
+    ],
+    "origin": [
+      89,
+      258
+    ]
+  },
+  "cabeza_cuello": {
+    "file": "boss/unified/cabeza_cuello.png",
+    "size": [
+      106,
+      205
+    ],
+    "origin": [
+      66,
+      203
+    ]
+  },
+  "collar": {
+    "file": "boss/unified/collar.png",
+    "size": [
+      71,
+      104
+    ],
+    "origin": [
+      35,
+      52
+    ]
+  },
+  "panuelo": {
+    "file": "boss/unified/panuelo.png",
+    "size": [
+      49,
+      117
+    ],
+    "origin": [
+      24,
+      2
+    ]
+  },
+  "anillo_runico": {
+    "file": "boss/unified/anillo_runico.png",
+    "size": [
+      154,
+      151
+    ],
+    "origin": [
+      77,
+      75
+    ]
+  },
+  "runas_glow": {
+    "file": "boss/unified/runas_glow.png",
+    "size": [
+      154,
+      151
+    ],
+    "origin": [
+      77,
+      75
+    ]
+  },
+  "sombra": {
+    "file": "boss/unified/sombra.png",
+    "size": [
+      220,
+      80
+    ],
+    "origin": [
+      110,
+      40
+    ]
+  }
+}

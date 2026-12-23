@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SHWeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "iron_knife"
+display_name = "Cuchillo de hierro"
+category = 3
+base_damage = 13
+attack_speed_mult = 1.0
+crit_bonus = 0.0
+scale_str = 0.6
+scale_vit = 0.0
+scale_agi = 0.4
+scale_lck = 0.2
+scale_sol = 0.0

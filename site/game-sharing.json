@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 2,
+  "publicationOrigin": "https://soulhunt-xxxp7fh3.manus.game",
+  "title": "SoulAnimal: Hunters",
+  "description": "Prototipo de aventura 2D lateral con escenarios parallax y criaturas originales.",
+  "defaultCaptions": {},
+  "assets": {
+    "favicon": {
+      "digest": "sha256:f4937281fa212bdf79009469192a2e6c856965208a6afa202b5dfd139c2458d6",
+      "path": "share/f4937281fa212bdf79009469192a2e6c856965208a6afa202b5dfd139c2458d6.png",
+      "mime": "image/png",
+      "width": 128,
+      "height": 128,
+      "sizeBytes": 1668,
+      "sourcePath": "assets/soulanimal_icon.png"
+    }
+  }
+}

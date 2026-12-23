@@ -1,0 +1,31 @@
+{"origins": {"ciervo_completo": [164, 331], "pose_embestida": [374, 331]},
+ "metrics": {
+  "ciervo_completo": {
+    "canvas": [
+      296,
+      333
+    ],
+    "body_bbox": [
+      24,
+      1,
+      273,
+      328
+    ],
+    "body_area": 18741,
+    "source": "Gemini_Generated_Image_de056be904da4f4d.png"
+  },
+  "pose_embestida": {
+    "canvas": [
+      436,
+      333
+    ],
+    "body_bbox": [
+      21,
+      1,
+      412,
+      326
+    ],
+    "body_area": 24456,
+    "source": "1313.png"
+  }
+}}

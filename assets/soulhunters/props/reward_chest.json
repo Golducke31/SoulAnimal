@@ -1,0 +1,28 @@
+{
+  "canvas": [
+    344,
+    318
+  ],
+  "ground": 294,
+  "sprite_scale": 0.4,
+  "cofre_cerrado": {
+    "size": [
+      283,
+      220
+    ],
+    "offset": [
+      30,
+      74
+    ]
+  },
+  "cofre_abierto": {
+    "size": [
+      296,
+      270
+    ],
+    "offset": [
+      24,
+      24
+    ]
+  }
+}

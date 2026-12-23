@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SHWeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "pistola_agi_lck"
+display_name = "Pistola de chispa"
+category = 6
+base_damage = 17
+attack_speed_mult = 1.05
+crit_bonus = 0.12
+scale_str = 0.2
+scale_vit = 0.0
+scale_agi = 1.1
+scale_lck = 0.9
+scale_sol = 0.0

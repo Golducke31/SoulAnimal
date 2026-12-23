@@ -1,0 +1,116 @@
+{
+  "source": "Gemini assets supplied 2026-12-22",
+  "assets": {
+    "haniko_pose_carga": {
+      "cell": [
+        580,
+        520
+      ],
+      "ground": 492,
+      "scale_from_source": 0.4574,
+      "idle_body_height": 421.8,
+      "source_body_height": 922.0,
+      "content": [
+        441,
+        462
+      ],
+      "offset": [
+        31,
+        30
+      ],
+      "boots_center_source": 1334.5,
+      "file": "haniko/haniko_pose_carga.png",
+      "flood_filled_px": 0
+    },
+    "vfx_circulo_brasa": {
+      "size": [
+        720,
+        432
+      ],
+      "crop": [
+        2204,
+        1322
+      ],
+      "source_bbox": [
+        145,
+        211,
+        2349,
+        1533
+      ],
+      "file": "vfx/vfx_circulo_brasa.png",
+      "flood_filled_px": 0
+    },
+    "vfx_lineas_carga": {
+      "size": [
+        484,
+        640
+      ],
+      "crop": [
+        1532,
+        2025
+      ],
+      "source_bbox": [
+        111,
+        159,
+        1643,
+        2184
+      ],
+      "file": "vfx/vfx_lineas_carga.png",
+      "flood_filled_px": 0
+    },
+    "vfx_abanico_fuego": {
+      "size": [
+        800,
+        586
+      ],
+      "crop": [
+        1978,
+        1450
+      ],
+      "source_bbox": [
+        188,
+        140,
+        2166,
+        1590
+      ],
+      "file": "vfx/vfx_abanico_fuego.png",
+      "flood_filled_px": 0
+    },
+    "vfx_lluvia_brasas": {
+      "size": [
+        622,
+        640
+      ],
+      "crop": [
+        1571,
+        1616
+      ],
+      "source_bbox": [
+        225,
+        251,
+        1796,
+        1867
+      ],
+      "file": "vfx/vfx_lluvia_brasas.png",
+      "flood_filled_px": 0
+    },
+    "vfx_estallido_brasa": {
+      "size": [
+        480,
+        479
+      ],
+      "crop": [
+        1772,
+        1769
+      ],
+      "source_bbox": [
+        122,
+        139,
+        1894,
+        1908
+      ],
+      "file": "vfx/vfx_estallido_brasa.png",
+      "flood_filled_px": 0
+    }
+  }
+}

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SHGameModeConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/game_mode_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+mode_id = "oleadas"
+max_attack_tokens = 1
+xp_mult = 1.25
+drop_mult = 1.2
+enemy_hp_mult = 1.15
+enemy_dmg_mult = 1.1
+respawn_on_reenter = true
+persistent_progress = false
+use_persistent_build = false

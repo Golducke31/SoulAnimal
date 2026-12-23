@@ -1,0 +1,488 @@
+{
+  "source": "Gemini pixel-art sheets, user supplied 2026-12-18",
+  "animations": {
+    "idle_side": {
+      "file": "haniko/idle_side.png",
+      "frames": 4,
+      "fps": 6.0,
+      "loop": true,
+      "cell": [
+        341,
+        485
+      ],
+      "anchors": [
+        {
+          "hand": [
+            271.8,
+            312.5
+          ],
+          "feet": 417,
+          "body_left": -4
+        },
+        {
+          "hand": [
+            290.2,
+            308.2
+          ],
+          "feet": 424,
+          "body_left": -25
+        },
+        {
+          "hand": [
+            286.7,
+            308.8
+          ],
+          "feet": 429,
+          "body_left": -28
+        },
+        {
+          "hand": [
+            278.5,
+            298.6
+          ],
+          "feet": 417,
+          "body_left": -19
+        }
+      ]
+    },
+    "walk_side": {
+      "file": "haniko/walk_side.png",
+      "frames": 4,
+      "fps": 9.0,
+      "loop": true,
+      "cell": [
+        368,
+        489
+      ],
+      "anchors": [
+        {
+          "hand": [
+            258.9,
+            243.8
+          ],
+          "feet": 412,
+          "body_left": -18
+        },
+        {
+          "hand": [
+            258.1,
+            239.9
+          ],
+          "feet": 425,
+          "body_left": 210
+        },
+        {
+          "hand": [
+            242.4,
+            288.8
+          ],
+          "feet": 433,
+          "body_left": 404
+        },
+        {
+          "hand": [
+            263.5,
+            237.4
+          ],
+          "feet": 420,
+          "body_left": 644
+        }
+      ]
+    },
+    "walk_up": {
+      "file": "haniko/walk_up.png",
+      "frames": 4,
+      "fps": 9.0,
+      "loop": true,
+      "cell": [
+        287,
+        488
+      ],
+      "anchors": [
+        {
+          "hand": [
+            47.3,
+            312.4
+          ],
+          "feet": 428,
+          "body_left": 24
+        },
+        {
+          "hand": [
+            44.9,
+            314.3
+          ],
+          "feet": 432,
+          "body_left": 73
+        },
+        {
+          "hand": [
+            45.3,
+            312.2
+          ],
+          "feet": 429,
+          "body_left": 121
+        },
+        {
+          "hand": [
+            61.5,
+            304.4
+          ],
+          "feet": 429,
+          "body_left": 171
+        }
+      ]
+    },
+    "walk_down": {
+      "file": "haniko/walk_down.png",
+      "frames": 4,
+      "fps": 9.0,
+      "loop": true,
+      "cell": [
+        333,
+        486
+      ],
+      "anchors": [
+        {
+          "hand": [
+            74.2,
+            310.4
+          ],
+          "feet": 428,
+          "body_left": -3
+        },
+        {
+          "hand": [
+            62.7,
+            314.1
+          ],
+          "feet": 430,
+          "body_left": 9
+        },
+        {
+          "hand": [
+            72.4,
+            310.7
+          ],
+          "feet": 427,
+          "body_left": 12
+        },
+        {
+          "hand": [
+            81.4,
+            312.1
+          ],
+          "feet": 428,
+          "body_left": 5
+        }
+      ]
+    },
+    "run_side": {
+      "file": "haniko/run_side.png",
+      "frames": 4,
+      "fps": 14.0,
+      "loop": true,
+      "cell": [
+        459,
+        496
+      ],
+      "anchors": [
+        {
+          "hand": [
+            371.0,
+            232.6
+          ],
+          "feet": 425,
+          "body_left": -17
+        },
+        {
+          "hand": [
+            324.9,
+            261.6
+          ],
+          "feet": 418,
+          "body_left": 234
+        },
+        {
+          "hand": [
+            361.3,
+            217.3
+          ],
+          "feet": 440,
+          "body_left": 447
+        },
+        {
+          "hand": [
+            386.1,
+            195.5
+          ],
+          "feet": 424,
+          "body_left": 701
+        }
+      ]
+    },
+    "attack_side": {
+      "file": "haniko/attack_side.png",
+      "frames": 5,
+      "fps": 15.0,
+      "loop": false,
+      "cell": [
+        536,
+        496
+      ],
+      "anchors": [
+        {
+          "hand": [
+            185.7,
+            79.2
+          ],
+          "feet": 439,
+          "body_left": -26
+        },
+        {
+          "hand": [
+            159.2,
+            261.8
+          ],
+          "feet": 430,
+          "body_left": 154
+        },
+        {
+          "hand": [
+            478.3,
+            199.4
+          ],
+          "feet": 432,
+          "body_left": 351
+        },
+        {
+          "hand": [
+            390.3,
+            317.8
+          ],
+          "feet": 433,
+          "body_left": 618
+        },
+        {
+          "hand": [
+            387.6,
+            193.9
+          ],
+          "feet": 440,
+          "body_left": 771
+        }
+      ]
+    },
+    "combo2_side": {
+      "file": "haniko/combo2_side.png",
+      "frames": 4,
+      "fps": 12.0,
+      "loop": false,
+      "cell": [
+        472,
+        497
+      ],
+      "anchors": [
+        {
+          "hand": [
+            352.9,
+            260.3
+          ],
+          "feet": 306,
+          "body_left": -17
+        },
+        {
+          "hand": [
+            385.3,
+            57.2
+          ],
+          "feet": 428,
+          "body_left": 226
+        },
+        {
+          "hand": [
+            375.8,
+            122.2
+          ],
+          "feet": 441,
+          "body_left": 447
+        },
+        {
+          "hand": [
+            317.4,
+            252.4
+          ],
+          "feet": 387,
+          "body_left": 658
+        }
+      ]
+    },
+    "combo3_side": {
+      "file": "haniko/combo3_side.png",
+      "frames": 4,
+      "fps": 11.0,
+      "loop": false,
+      "cell": [
+        568,
+        489
+      ],
+      "anchors": [
+        {
+          "hand": [
+            307.2,
+            228.9
+          ],
+          "feet": 415,
+          "body_left": -17
+        },
+        {
+          "hand": [
+            401.0,
+            223.2
+          ],
+          "feet": 427,
+          "body_left": 155
+        },
+        {
+          "hand": [
+            501.9,
+            199.1
+          ],
+          "feet": 418,
+          "body_left": 372
+        },
+        {
+          "hand": [
+            361.0,
+            209.7
+          ],
+          "feet": 433,
+          "body_left": 636
+        }
+      ]
+    },
+    "jump_side": {
+      "file": "haniko/jump_side.png",
+      "frames": 4,
+      "fps": 12.0,
+      "loop": false,
+      "cell": [
+        365,
+        496
+      ],
+      "anchors": [
+        {
+          "hand": [
+            264.4,
+            287.9
+          ],
+          "feet": 468,
+          "body_left": -16
+        },
+        {
+          "hand": [
+            300.4,
+            195.0
+          ],
+          "feet": 466,
+          "body_left": -40
+        },
+        {
+          "hand": [
+            311.3,
+            236.2
+          ],
+          "feet": 413,
+          "body_left": -80
+        },
+        {
+          "hand": [
+            318.1,
+            270.0
+          ],
+          "feet": 462,
+          "body_left": -111
+        }
+      ]
+    },
+    "react_side": {
+      "file": "haniko/react_side.png",
+      "frames": 4,
+      "fps": 10.0,
+      "loop": false,
+      "cell": [
+        522,
+        495
+      ],
+      "anchors": [
+        {
+          "hand": [
+            342.1,
+            233.2
+          ],
+          "feet": 412,
+          "body_left": -59
+        },
+        {
+          "hand": [
+            370.1,
+            283.1
+          ],
+          "feet": 380,
+          "body_left": 71
+        },
+        {
+          "hand": [
+            372.2,
+            191.1
+          ],
+          "feet": 439,
+          "body_left": 216
+        },
+        {
+          "hand": [
+            290.5,
+            309.5
+          ],
+          "feet": 222,
+          "body_left": 469
+        }
+      ]
+    }
+  },
+  "weapons": {
+    "iron_knife": {
+      "file": "weapons/iron_knife.png",
+      "size": [
+        180,
+        40
+      ],
+      "grip": [
+        31.0,
+        19.8
+      ]
+    },
+    "bone_blade": {
+      "file": "weapons/bone_blade.png",
+      "size": [
+        180,
+        61
+      ],
+      "grip": [
+        34.1,
+        27.9
+      ]
+    },
+    "spirit_fang": {
+      "file": "weapons/spirit_fang.png",
+      "size": [
+        180,
+        53
+      ],
+      "grip": [
+        31.0,
+        24.8
+      ]
+    }
+  }
+}

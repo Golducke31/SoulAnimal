@@ -1,0 +1,174 @@
+{
+  "source": "Gemini assets supplied 2026-12-22",
+  "haniko": {
+    "haniko_salto_subida": {
+      "texture": "haniko/haniko_salto_subida.png",
+      "cell": [
+        860,
+        640
+      ],
+      "ground": 548.0,
+      "hand": [
+        609.9,
+        129.9
+      ],
+      "weapon_angle": -0.55,
+      "weapon_visible": true,
+      "scale_from_source": 0.418,
+      "idle_body_height": 421.8,
+      "source_band_height": 1009,
+      "content": [
+        505,
+        484
+      ],
+      "offset": [
+        125,
+        81
+      ],
+      "source_bbox": [
+        720,
+        215,
+        1928,
+        1374
+      ],
+      "anchor": "aerial",
+      "flood_filled_px": 0
+    },
+    "haniko_salto_caida": {
+      "texture": "haniko/haniko_salto_caida.png",
+      "cell": [
+        860,
+        640
+      ],
+      "ground": 548.0,
+      "hand": [
+        578.5,
+        324.9
+      ],
+      "weapon_angle": 0.0,
+      "weapon_visible": false,
+      "scale_from_source": 0.4218,
+      "idle_body_height": 421.8,
+      "source_band_height": 1000,
+      "content": [
+        465,
+        451
+      ],
+      "offset": [
+        131,
+        90
+      ],
+      "source_bbox": [
+        651,
+        290,
+        1753,
+        1360
+      ],
+      "anchor": "aerial",
+      "flood_filled_px": 0
+    },
+    "haniko_picada": {
+      "texture": "haniko/haniko_picada.png",
+      "cell": [
+        860,
+        640
+      ],
+      "ground": 548.0,
+      "hand": [
+        702.7,
+        438.2
+      ],
+      "weapon_angle": 0.85,
+      "weapon_visible": true,
+      "scale_from_source": 0.4599,
+      "idle_body_height": 421.8,
+      "source_band_height": 917,
+      "content": [
+        723,
+        583
+      ],
+      "offset": [
+        16,
+        27
+      ],
+      "source_bbox": [
+        529,
+        121,
+        2102,
+        1389
+      ],
+      "anchor": "aerial",
+      "flood_filled_px": 0
+    },
+    "haniko_lanzamiento_especial": {
+      "texture": "haniko/haniko_lanzamiento_especial.png",
+      "cell": [
+        860,
+        640
+      ],
+      "ground": 612.0,
+      "hand": [
+        655.1,
+        341.4
+      ],
+      "weapon_angle": 0.1,
+      "weapon_visible": false,
+      "scale_from_source": 0.399,
+      "idle_body_height": 421.8,
+      "source_band_height": 1057,
+      "content": [
+        630,
+        440
+      ],
+      "offset": [
+        55,
+        177
+      ],
+      "source_bbox": [
+        459,
+        263,
+        2039,
+        1366
+      ],
+      "anchor": "ground",
+      "flood_filled_px": 0
+    }
+  },
+  "boss": {
+    "texture": "boss/unified/pose_muerte.png",
+    "canvas": [
+      343,
+      333
+    ],
+    "origin": [
+      171.5,
+      331.0
+    ],
+    "ground": 331,
+    "body_scale": 1.0,
+    "anillo_pos": [
+      0,
+      -295
+    ],
+    "anillo_scale": 0.95,
+    "anim_vivo": 0.0,
+    "scale_from_source": 0.16,
+    "idle_fur_width": 250,
+    "source_fur_width": 1875,
+    "content": [
+      303,
+      197
+    ],
+    "offset": [
+      20,
+      134
+    ],
+    "source_bbox": [
+      62,
+      444,
+      1954,
+      1674
+    ],
+    "flood_filled_px": 0
+  }
+}

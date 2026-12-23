@@ -1,0 +1,41 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/actor.gd" id="1"]
+
+[node name="Player" type="CharacterBody2D"]
+y_sort_enabled = true
+script = ExtResource("1")
+y_perspective_factor = 0.72
+
+[node name="BodyShape" type="CollisionShape2D" parent="."]
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 64
+
+[node name="HurtboxShape" type="CollisionShape2D" parent="Hurtbox"]
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 32
+monitoring = false
+monitorable = false
+
+[node name="HitboxShape" type="CollisionShape2D" parent="Hitbox"]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -1
+
+[node name="VisualPivot" type="Node2D" parent="."]
+
+[node name="SpriteHaniko" type="Sprite2D" parent="VisualPivot"]
+texture_filter = 1
+
+[node name="WeaponAnchor" type="Marker2D" parent="VisualPivot"]
+
+[node name="WeaponSprite" type="Sprite2D" parent="VisualPivot/WeaponAnchor"]
+visible = false
+texture_filter = 1
+z_index = 2

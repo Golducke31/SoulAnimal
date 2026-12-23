@@ -1,0 +1,13 @@
+[gd_resource type="FontVariation" format=3 uid="uid://b86f3tm30j7a"]
+
+[ext_resource type="FontFile" uid="uid://dl6r6k315cueb" path="res://assets/template/fonts/display/Sora-VF.subset.woff2" id="1_base"]
+[ext_resource type="FontVariation" uid="uid://f5ytnqnos5hr" path="res://assets/template/fonts/noto_sans_sc_medium.tres" id="2_cjk"]
+
+[resource]
+resource_name = "Generic eyebrow caps: Sora SemiBold tracked (Latin only) + Noto Sans SC Medium"
+fallbacks = Array[Font]([ExtResource("2_cjk")])
+base_font = ExtResource("1_base")
+variation_opentype = {
+2003265652: 600
+}
+spacing_glyph = 2
