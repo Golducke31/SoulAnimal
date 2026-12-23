@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="SHWeaponData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/weapon_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/soulhunters/combo_step.gd" id="2"]
+
+[sub_resource type="Resource" id="c0"]
+script = ExtResource("2")
+anim_id = "attack_side"
+damage_mult = 1.0
+range_mult = 1.2
+impact_frame = 2
+stagger_mult = 0.55
+cooldown_mult = 1.0
+hitstop = 0.03
+is_heavy = false
+
+[sub_resource type="Resource" id="c1"]
+script = ExtResource("2")
+anim_id = "combo3_side"
+damage_mult = 1.4
+range_mult = 1.5
+impact_frame = 2
+stagger_mult = 0.85
+cooldown_mult = 1.0
+hitstop = 0.04
+is_heavy = false
+
+[sub_resource type="Resource" id="c2"]
+script = ExtResource("2")
+anim_id = "attack_side"
+damage_mult = 2.4
+range_mult = 1.6
+impact_frame = 2
+stagger_mult = 1.25
+cooldown_mult = 1.8
+hitstop = 0.08
+is_heavy = true
+
+[resource]
+script = ExtResource("1")
+id = "hacha_dos_manos"
+display_name = "Hacha a dos manos"
+weapon_class = 3
+base_damage = 33
+attack_speed_mult = 0.66
+reach = 140
+st_ids = ["st_terremoto"]
+weak_combo = [SubResource("c0"), SubResource("c1")]
+strong_combo = [SubResource("c2")]

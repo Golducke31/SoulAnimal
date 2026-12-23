@@ -49,6 +49,72 @@ def weapon(wid, name, cat, base, spd, crit, s_str, s_vit, s_agi, s_lck, s_sol):
     write(ROOT / "data" / "weapons" / f"{wid}.tres", t)
 
 
+# Las 11 clases Legend of Mana: (key, display, WeaponClass enum,
+#   base_damage, attack_speed_mult, reach, weak_combo, strong_combo, st_id)
+#   combo = list of (anim_id, damage_mult, range_mult, impact_frame, stagger_mult, cooldown_mult, hitstop, is_heavy)
+COMBO_CLASSES = [
+    ("espada", "Espada", 0, 18, 1.00, 96,
+     [("attack_side", 1.0, 1.0, 2, 0.15, 1.0, 0.0, False), ("combo2_side", 1.15, 1.05, 2, 0.25, 1.0, 0.0, False), ("combo3_side", 1.5, 1.35, 2, 0.55, 1.0, 0.02, False)],
+     [("attack_side", 1.75, 1.30, 2, 0.80, 1.45, 0.05, True)], "st_filo_del_crepusculo"),
+    ("espada_dos_manos", "Espada a dos manos", 1, 27, 0.74, 128,
+     [("attack_side", 1.0, 1.15, 2, 0.35, 1.0, 0.02, False), ("combo3_side", 1.35, 1.45, 2, 0.65, 1.0, 0.03, False)],
+     [("attack_side", 2.20, 1.55, 2, 1.10, 1.70, 0.07, True)], "st_iai_del_alba"),
+    ("hacha", "Hacha", 2, 24, 0.82, 108,
+     [("attack_side", 1.0, 1.05, 2, 0.40, 1.0, 0.02, False), ("combo2_side", 1.30, 1.20, 2, 0.60, 1.0, 0.03, False)],
+     [("attack_side", 2.05, 1.35, 2, 0.95, 1.55, 0.06, True)], "st_henderrocas"),
+    ("hacha_dos_manos", "Hacha a dos manos", 3, 33, 0.66, 140,
+     [("attack_side", 1.0, 1.20, 2, 0.55, 1.0, 0.03, False), ("combo3_side", 1.40, 1.50, 2, 0.85, 1.0, 0.04, False)],
+     [("attack_side", 2.40, 1.60, 2, 1.25, 1.80, 0.08, True)], "st_terremoto"),
+    ("martillo", "Martillo", 4, 30, 0.70, 112,
+     [("attack_side", 1.0, 1.10, 2, 0.60, 1.0, 0.04, False), ("combo3_side", 1.45, 1.40, 2, 0.90, 1.0, 0.05, False)],
+     [("attack_side", 2.35, 1.50, 2, 1.30, 1.75, 0.09, True)], "st_corazon_de_piedra"),
+    ("lanza", "Lanza", 5, 21, 0.95, 156,
+     [("attack_side", 1.0, 1.25, 2, 0.25, 1.0, 0.01, False), ("combo2_side", 1.20, 1.35, 2, 0.35, 1.0, 0.02, False)],
+     [("attack_side", 1.90, 1.60, 2, 0.70, 1.45, 0.05, True)], "st_aguja_de_la_cascada"),
+    ("baston", "Bastón", 6, 15, 1.05, 132,
+     [("attack_side", 1.0, 1.15, 2, 0.20, 1.0, 0.0, False), ("combo2_side", 1.15, 1.25, 2, 0.30, 1.0, 0.01, False)],
+     [("attack_side", 1.70, 1.45, 2, 0.65, 1.40, 0.04, True)], "st_susurro_de_musgo"),
+    ("guantes", "Guantes", 7, 16, 1.25, 78,
+     [("attack_side", 1.0, 0.95, 2, 0.12, 1.0, 0.0, False), ("combo2_side", 1.10, 0.95, 2, 0.15, 1.0, 0.0, False), ("combo3_side", 1.35, 1.05, 2, 0.30, 1.0, 0.02, False)],
+     [("attack_side", 1.80, 1.10, 2, 0.60, 1.35, 0.05, True)], "st_puno_del_trueno"),
+    ("mangual", "Mangual", 8, 22, 0.88, 126,
+     [("attack_side", 1.0, 1.20, 2, 0.30, 1.0, 0.02, False), ("combo3_side", 1.35, 1.40, 2, 0.50, 1.0, 0.03, False)],
+     [("attack_side", 2.00, 1.50, 2, 0.85, 1.55, 0.06, True)], "st_orbita_de_chispas"),
+    ("daga", "Daga", 9, 13, 1.18, 82,
+     [("attack_side", 1.0, 0.95, 2, 0.10, 1.0, 0.0, False), ("combo2_side", 1.15, 1.0, 2, 0.15, 1.0, 0.0, False), ("combo3_side", 1.45, 1.25, 2, 0.35, 1.0, 0.01, False)],
+     [("attack_side", 1.65, 1.20, 2, 0.50, 1.30, 0.03, True)], "st_sombra_gemela"),
+    ("arco", "Arco", 10, 15, 1.10, 210,
+     [("attack_side", 1.0, 1.0, 2, 0.10, 1.0, 0.0, False), ("combo2_side", 1.10, 1.0, 2, 0.12, 1.0, 0.0, False)],
+     [("attack_side", 1.75, 1.0, 2, 0.35, 1.40, 0.02, True)], "st_lluvia_de_saetas"),
+]
+
+
+def weapon_class(key, display, cls_enum, base, spd, reach, weak, strong, st_id):
+    n_subs = len(weak) + len(strong)
+    steps = 2 + n_subs
+    t = (
+        f'[gd_resource type="Resource" script_class="SHWeaponData" load_steps={steps} format=3]\n\n'
+        f'[ext_resource type="Script" path="{SCRIPTS}weapon_data.gd" id="1"]\n'
+        f'[ext_resource type="Script" path="{SCRIPTS}combo_step.gd" id="2"]\n\n'
+    )
+    idx = 0
+    for group in (weak, strong):
+        for step in group:
+            t += f'[sub_resource type="Resource" id="c{idx}"]\nscript = ExtResource("2")\n'
+            t += (f'anim_id = "{step[0]}"\ndamage_mult = {step[1]}\nrange_mult = {step[2]}\n'
+                  f'impact_frame = {step[3]}\nstagger_mult = {step[4]}\ncooldown_mult = {step[5]}\n'
+                  f'hitstop = {step[6]}\nis_heavy = {"true" if step[7] else "false"}\n\n')
+            idx += 1
+    t += "[resource]\n" + 'script = ExtResource("1")\n'
+    t += f'id = "{key}"\ndisplay_name = "{display}"\nweapon_class = {cls_enum}\n'
+    t += f"base_damage = {base}\nattack_speed_mult = {spd}\nreach = {reach}\n"
+    t += f'st_ids = ["{st_id}"]\n'
+    w_refs = ", ".join(f'SubResource("c{i}")' for i in range(len(weak)))
+    s_refs = ", ".join(f'SubResource("c{i}")' for i in range(len(weak), len(weak) + len(strong)))
+    t += f"weak_combo = [{w_refs}]\nstrong_combo = [{s_refs}]\n"
+    write(ROOT / "data" / "weapon_classes" / f"{key}.tres", t)
+
+
 def loot(name, guaranteed, entries):
     # entries: list of (item_id, weight, min, max, xp)
     steps = 2 + len(entries)
@@ -82,6 +148,10 @@ def main():
     weapon("arco_agi_lck", "Arco de brisa", "arco", 15, 1.1, 0.10, 0.2, 0.0, 1.2, 0.8, 0.0)
     weapon("pistola_agi_lck", "Pistola de chispa", "pistola", 17, 1.05, 0.12, 0.2, 0.0, 1.1, 0.9, 0.0)
     weapon("ballesta_agi", "Ballesta de musgo", "ballesta", 22, 0.85, 0.08, 0.4, 0.0, 1.0, 0.4, 0.0)
+
+    # 11 clases canónicas de Legend of Mana con combos débil/fuerte y ST.
+    for entry in COMBO_CLASSES:
+        weapon_class(*entry)
 
     loot("rabbit_loot", 8, [("xp_crystal", 10, 1, 2, 6), ("rare_shard", 2, 1, 1, 14)])
     loot("boar_loot", 14, [("xp_crystal", 10, 2, 3, 8), ("rare_shard", 3, 1, 1, 20)])

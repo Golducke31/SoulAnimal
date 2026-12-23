@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="SHWeaponData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/weapon_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/soulhunters/combo_step.gd" id="2"]
+
+[sub_resource type="Resource" id="c0"]
+script = ExtResource("2")
+anim_id = "attack_side"
+damage_mult = 1.0
+range_mult = 1.15
+impact_frame = 2
+stagger_mult = 0.2
+cooldown_mult = 1.0
+hitstop = 0.0
+is_heavy = false
+
+[sub_resource type="Resource" id="c1"]
+script = ExtResource("2")
+anim_id = "combo2_side"
+damage_mult = 1.15
+range_mult = 1.25
+impact_frame = 2
+stagger_mult = 0.3
+cooldown_mult = 1.0
+hitstop = 0.01
+is_heavy = false
+
+[sub_resource type="Resource" id="c2"]
+script = ExtResource("2")
+anim_id = "attack_side"
+damage_mult = 1.7
+range_mult = 1.45
+impact_frame = 2
+stagger_mult = 0.65
+cooldown_mult = 1.4
+hitstop = 0.04
+is_heavy = true
+
+[resource]
+script = ExtResource("1")
+id = "baston"
+display_name = "Bastón"
+weapon_class = 6
+base_damage = 15
+attack_speed_mult = 1.05
+reach = 132
+st_ids = ["st_susurro_de_musgo"]
+weak_combo = [SubResource("c0"), SubResource("c1")]
+strong_combo = [SubResource("c2")]

@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="SHWeaponData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/weapon_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/soulhunters/combo_step.gd" id="2"]
+
+[sub_resource type="Resource" id="c0"]
+script = ExtResource("2")
+anim_id = "attack_side"
+damage_mult = 1.0
+range_mult = 1.0
+impact_frame = 2
+stagger_mult = 0.1
+cooldown_mult = 1.0
+hitstop = 0.0
+is_heavy = false
+
+[sub_resource type="Resource" id="c1"]
+script = ExtResource("2")
+anim_id = "combo2_side"
+damage_mult = 1.1
+range_mult = 1.0
+impact_frame = 2
+stagger_mult = 0.12
+cooldown_mult = 1.0
+hitstop = 0.0
+is_heavy = false
+
+[sub_resource type="Resource" id="c2"]
+script = ExtResource("2")
+anim_id = "attack_side"
+damage_mult = 1.75
+range_mult = 1.0
+impact_frame = 2
+stagger_mult = 0.35
+cooldown_mult = 1.4
+hitstop = 0.02
+is_heavy = true
+
+[resource]
+script = ExtResource("1")
+id = "arco"
+display_name = "Arco"
+weapon_class = 10
+base_damage = 15
+attack_speed_mult = 1.1
+reach = 210
+st_ids = ["st_lluvia_de_saetas"]
+weak_combo = [SubResource("c0"), SubResource("c1")]
+strong_combo = [SubResource("c2")]

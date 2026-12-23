@@ -224,6 +224,22 @@ func _initialize() -> void:
 	game._on_actor_anim_event({"actor": player, "type": "attack_end", "frame": 4})
 	_check(not player.hitbox.monitoring, "La Hitbox no se apagó al finalizar el ataque")
 	player.deactivate_hitbox()
+	# Fase 2: 11 clases de arma, combos débil/fuerte y ST por clase.
+	_check(SHWeaponData.WeaponClass.size() == 11, "Deben existir 11 clases de arma Legend of Mana")
+	var class_keys := ["espada", "espada_dos_manos", "hacha", "hacha_dos_manos", "martillo", "lanza", "baston", "guantes", "mangual", "daga", "arco"]
+	var st_seen := {}
+	for cls_i: int in SHWeaponData.WeaponClass.size():
+		var cls_data: SHWeaponData = SHWeaponData.for_class(cls_i as SHWeaponData.WeaponClass)
+		_check(cls_data != null, "Falta el .tres de la clase %d (%s)" % [cls_i, class_keys[cls_i]])
+		_check(not cls_data.weak_combo.is_empty() and not cls_data.strong_combo.is_empty(), "La clase %s no define combo débil/fuerte" % class_keys[cls_i])
+		_check(not cls_data.st_ids.is_empty(), "La clase %s no asocia una Técnica Especial" % class_keys[cls_i])
+		_check(cls_data.strong_combo[0].is_heavy and cls_data.strong_combo[0].damage_mult > 1.0, "El ataque fuerte de %s no es más potente" % class_keys[cls_i])
+		st_seen[cls_data.st_id()] = true
+	_check(st_seen.size() >= 10, "Faltan Técnicas Especiales únicas por clase (%d)" % st_seen.size())
+	_check(game.current_weapon_data != null, "No se cargó SHWeaponData del arma equipada")
+	_check(game.weapon_class_data != null, "No se cargó la clase del arma equipada")
+	_check(player.weapon_data != null, "SHActor no recibió weapon_data")
+	player.deactivate_hitbox()
 	_check(player.lane_enabled, "Haniko no está en el carril 2.5D")
 	_check(player.sprite.texture is AtlasTexture, "Los fotogramas de Haniko no son AtlasTexture")
 	_check(SHData.WEAPONS.size() == 3, "Deben existir tres cuchillos con sprite propio")
@@ -625,11 +641,32 @@ func _initialize() -> void:
 			player._animate_sprite(0.06)
 		_check(game.last_attack_impact_frame == 2, "El impacto del combo no cayó en el cuadro 3")
 		player._animate_sprite(0.3)
+	# Fase 2: ataque fuerte (H+J) usa strong_combo de la clase y hace más daño.
+	game.set_process(false)
+	game.weapon_class_data = SHWeaponData.for_class(SHWeaponData.WeaponClass.HACHA)
+	game.combo_stage = 0
+	game.attack_cd = 0.0
+	game.attack_busy = false
+	game.hitstop_timer = 0.0
+	game._basic_attack(false)
+	var weak_dmg: float = float(game.pending_attack.get("damage", 0.0))
+	var weak_anim: String = player.attack_anim
+	game.attack_cd = 0.0
+	game.attack_busy = false
+	game.hitstop_timer = 0.0
+	game._basic_attack(true)
+	var strong_dmg: float = float(game.pending_attack.get("damage", 0.0))
+	var strong_step: SHComboStep = game.pending_attack.get("combo_step") as SHComboStep
+	_check(strong_step != null and strong_step.is_heavy, "El ataque fuerte no usa un SHComboStep pesado")
+	_check(strong_dmg > weak_dmg, "El ataque fuerte no supera al débil (%.1f vs %.1f)" % [strong_dmg, weak_dmg])
+	_check(strong_step.hitstop > 0.0 and strong_step.stagger_mult > 0.0, "El ataque fuerte no aplica hitstop/stagger extra")
+	# Restaura la clase del arma equipada y limpia el estado de ataque.
+	game._apply_weapon_visuals()
 	game.combo_stage = 0
 	game.set_process(true)
 	await process_frame
 	await process_frame
-	print("stage: attacks-ok")
+	print("stage: attacks-ok weak=%.1f strong=%.1f" % [weak_dmg, strong_dmg])
 
 	# Innate + weapon skill + equipment overlay keep running.
 	game.innate_cd = 0.0

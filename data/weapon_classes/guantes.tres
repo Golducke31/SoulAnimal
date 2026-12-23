@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="SHWeaponData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/weapon_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/soulhunters/combo_step.gd" id="2"]
+
+[sub_resource type="Resource" id="c0"]
+script = ExtResource("2")
+anim_id = "attack_side"
+damage_mult = 1.0
+range_mult = 0.95
+impact_frame = 2
+stagger_mult = 0.12
+cooldown_mult = 1.0
+hitstop = 0.0
+is_heavy = false
+
+[sub_resource type="Resource" id="c1"]
+script = ExtResource("2")
+anim_id = "combo2_side"
+damage_mult = 1.1
+range_mult = 0.95
+impact_frame = 2
+stagger_mult = 0.15
+cooldown_mult = 1.0
+hitstop = 0.0
+is_heavy = false
+
+[sub_resource type="Resource" id="c2"]
+script = ExtResource("2")
+anim_id = "combo3_side"
+damage_mult = 1.35
+range_mult = 1.05
+impact_frame = 2
+stagger_mult = 0.3
+cooldown_mult = 1.0
+hitstop = 0.02
+is_heavy = false
+
+[sub_resource type="Resource" id="c3"]
+script = ExtResource("2")
+anim_id = "attack_side"
+damage_mult = 1.8
+range_mult = 1.1
+impact_frame = 2
+stagger_mult = 0.6
+cooldown_mult = 1.35
+hitstop = 0.05
+is_heavy = true
+
+[resource]
+script = ExtResource("1")
+id = "guantes"
+display_name = "Guantes"
+weapon_class = 7
+base_damage = 16
+attack_speed_mult = 1.25
+reach = 78
+st_ids = ["st_puno_del_trueno"]
+weak_combo = [SubResource("c0"), SubResource("c1"), SubResource("c2")]
+strong_combo = [SubResource("c3")]

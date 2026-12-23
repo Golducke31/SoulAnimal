@@ -16,6 +16,9 @@ signal hurtbox_damaged(area: Area2D)
 
 ## Factor de perspectiva inclinada: el eje Y se mueve más lento que X.
 @export var y_perspective_factor: float = 0.72
+## Fase 2: multiplicador de ritmo del combo según la clase de arma.
+@export var combo_fps_mult: float = 1.0
+var weapon_data: SHWeaponData = null
 
 ## Sheet-based actors drive combat visuals from frame events: frame 2 of the
 ## five-frame attack is the impact (Hitbox + SlashVFX), frame 5 ends the combo.
@@ -655,7 +658,7 @@ func _update_sheet_anim(delta: float) -> void:
 			anim_clock = 0.0
 			anim_frame = 0
 		definition = SHHanikoAnim.ANIMS.get(current_anim, {})
-		var fps_a := maxf(1.0, float(definition.get("fps", 8.0)))
+		var fps_a := maxf(1.0, float(definition.get("fps", 8.0)) * combo_fps_mult)
 		var count_a := maxi(1, int(definition.get("frames", 1)))
 		anim_clock += delta
 		var exact_a := anim_clock * fps_a

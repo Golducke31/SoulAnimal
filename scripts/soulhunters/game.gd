@@ -87,6 +87,8 @@ signal encounter_cleared(zone_index: int)
 
 var mode: SHGameModeConfig = null
 var build: SHCharacterBuild = null
+var current_weapon_data: SHWeaponData = null
+var weapon_class_data: SHWeaponData = null
 var director: SHEncounterDirector = null
 var sfx: SHSfxManager = null
 var stats_panel: SHStatsPanel = null
@@ -1441,16 +1443,25 @@ func _apply_weapon_visuals() -> void:
 	var weapon: Dictionary = SHData.WEAPONS[weapon_id]
 	if build != null:
 		build.set_weapon(weapon_id)
+	# Fase 2: recursos data-driven del arma y de su clase (11 clases LoM).
+	current_weapon_data = SHWeaponData.for_id(weapon_id)
+	weapon_class_data = SHWeaponData.for_class(current_weapon_data.weapon_class)
 	if char_id == "haniko":
 		# Haniko uses the new pixel-art sheet system: one idle/walk/run/attack
 		# strip per direction and a separate in-hand weapon on WeaponPivot.
+		# El sprite del arma se resuelve desde WeaponData.sprite_texture si existe.
 		var idle := SHData.haniko_idle_frame()
 		player.set_character_visual(idle, 0.42, def.color)
 		player.set_pose_textures({})
 		player.set_directional_walk({})
 		player.set_sheet_anims(true)
+		player.weapon_data = current_weapon_data
+		player.combo_fps_mult = weapon_class_data.combo_fps_mult if weapon_class_data != null else 1.0
+		var sprite_tex: Texture2D = current_weapon_data.sprite_texture
+		if sprite_tex == null:
+			sprite_tex = SHData.tex(str(weapon.get("texture", "")))
 		player.setup_weapon(
-			SHData.tex(str(weapon.get("texture", ""))),
+			sprite_tex,
 			SHHanikoAnim.GRIPS.get(weapon_id, Vector2.ZERO),
 			weapon.get("attack_angles", [])
 		)
@@ -1666,7 +1677,7 @@ func _handle_input(delta: float) -> void:
 		elif can_act and attack_buffer > 0.0:
 			attack_buffer = 0.0
 			_cancel_for_new_action()
-			_basic_attack()
+			_basic_attack(Input.is_action_pressed("sh_heavy"))
 		if innate_pressed and innate_cd <= 0.0 and dash_time <= 0.0 and (not attack_busy or attack_cancelable) and (not weapon_skill_active or _weapon_skill_cancelable()):
 			_cancel_for_new_action()
 			_use_innate()
@@ -2905,7 +2916,7 @@ func _current_facing_vector() -> Vector2:
 	return Vector2.RIGHT if player.facing >= 0.0 else Vector2.LEFT
 
 
-func _basic_attack() -> void:
+func _basic_attack(heavy: bool = false) -> void:
 	if attack_busy or player == null or not is_instance_valid(player) or player.en_el_aire:
 		return
 	var weapon_id := SHState.current_weapon()
@@ -2913,30 +2924,44 @@ func _basic_attack() -> void:
 		weapon_id = WEAPON_IDS[0]
 	var weapon: Dictionary = SHData.WEAPONS[weapon_id]
 	var stage := combo_stage
+	# Fase 2: paso de combo data-driven (ataque fuerte lento = strong_combo).
+	var step: SHComboStep = null
+	if heavy and weapon_class_data != null and not weapon_class_data.strong_combo.is_empty():
+		step = weapon_class_data.strong_combo[0]
 	attack_busy = true
 	attack_cancelable = false
 	attack_recovery_timer = 0.0
 	attack_cd = float(weapon.cooldown) / (build.attack_speed_mult() if build != null else 1.0) + COMBO_GAP
-	combo_stage = (stage + 1) % COMBO_ANIMS.size()
+	if step != null:
+		attack_cd *= step.cooldown_mult
+	if not heavy:
+		combo_stage = (stage + 1) % COMBO_ANIMS.size()
 	combo_reset = 1.4
-	_add_brasa(BRASA_J)
+	_add_brasa(BRASA_J if not heavy else BRASA_L * 0.5)
 	pending_attack = {
 		"weapon": weapon,
 		"weapon_id": weapon_id,
 		"stage": stage,
 		"direction": _current_facing_vector(),
-		"damage": (float(weapon.damage) * _weapon_scale()),
+		"damage": (float(weapon.damage) * _weapon_scale()) * (step.damage_mult if step != null else 1.0),
+		"combo_step": step,
+		"heavy": heavy,
 	}
 	last_attack_impact_frame = -1
-	camera_shake = maxf(camera_shake, 0.8)
+	camera_shake = maxf(camera_shake, 1.4 if heavy else 0.8)
 	if player.sheet_anims:
 		# Each combo stage uses its own strip. The recorded fist anchors move
 		# the WeaponPivot to the far hand on the rising cross and to the
 		# extended hand on the spinning finisher.
 		var angles: Array = weapon.get("attack_angles", [])
-		if COMBO_ANGLES.has(stage):
+		var anim_id := str(COMBO_ANIMS[stage])
+		var impact_frame := int(COMBO_IMPACTS[stage])
+		if step != null:
+			anim_id = step.anim_id
+			impact_frame = step.impact_frame
+		elif COMBO_ANGLES.has(stage):
 			angles = COMBO_ANGLES[stage]
-		player.start_attack(angles, str(COMBO_ANIMS[stage]), int(COMBO_IMPACTS[stage]))
+		player.start_attack(angles, anim_id, impact_frame)
 	else:
 		player.play_pose("windup", 0.12)
 		_on_attack_impact()
@@ -2959,7 +2984,9 @@ func _on_actor_anim_event(event: Dictionary) -> void:
 			# Fase 1: la Hitbox Area2D se activa SOLO en el frame de impacto.
 			if not pending_attack.is_empty():
 				var w: Dictionary = pending_attack.get("weapon", {})
-				var reach := float(w.get("range", 90.0)) * 0.9
+				var cstep: SHComboStep = pending_attack.get("combo_step") as SHComboStep
+				var range_mult := cstep.range_mult if cstep != null else 1.0
+				var reach := float(w.get("range", 90.0)) * 0.9 * range_mult
 				player.activate_hitbox(0.10, reach, reach * 0.5)
 			_on_attack_impact()
 		"attack_end":
@@ -3023,8 +3050,13 @@ func _on_attack_impact() -> void:
 	var direction: Vector2 = pending_attack.get("direction", Vector2.RIGHT)
 	var stage := clampi(int(pending_attack.get("stage", 0)), 0, 2)
 	var is_air := bool(pending_attack.get("air", false))
-	var damage := float(pending_attack.get("damage", 0.0)) * float(COMBO_DAMAGE[stage])
-	var reach := float(weapon.range) * float(COMBO_RANGE[stage])
+	var cstep: SHComboStep = pending_attack.get("combo_step") as SHComboStep
+	var damage := float(pending_attack.get("damage", 0.0))
+	if cstep == null:
+		damage *= float(COMBO_DAMAGE[stage])
+	var reach := float(weapon.range) * (float(COMBO_RANGE[stage]) if cstep == null else 1.0)
+	if cstep != null:
+		reach *= cstep.range_mult
 	var weapon_id := str(pending_attack.get("weapon_id", ""))
 	var bonus_stun := 0.12 if stage > 0 else 0.0
 	if is_air:
@@ -3040,13 +3072,18 @@ func _on_attack_impact() -> void:
 		_spawn_hit_burst(visual_at + direction * reach * 0.55, false)
 		return
 	var stagger := 0.0
-	if stage == 2:
-		# Remate: leve paso adelante hacia delante y más stagger.
-		player.position.x += direction.x * COMBO_STEP
-		player.position = _clamp_point_to_lane(player.position)
-		stagger = damage * 0.55
-	elif stage == 1:
-		stagger = damage * 0.2
+	if cstep != null:
+		stagger = damage * 0.55 * cstep.stagger_mult
+		if cstep.hitstop > 0.0:
+			hitstop_timer = maxf(hitstop_timer, cstep.hitstop)
+	else:
+		if stage == 2:
+			# Remate: leve paso adelante hacia delante y más stagger.
+			player.position.x += direction.x * COMBO_STEP
+			player.position = _clamp_point_to_lane(player.position)
+			stagger = damage * 0.55
+		elif stage == 1:
+			stagger = damage * 0.2
 	camera_shake = maxf(camera_shake, 2.4 + float(stage) * 0.6)
 	# Polvo de contacto: ancla el golpe en el plano de las baldosas.
 	_spawn_fx(player.position + Vector2(0.0, 8.0), "dust", Color("d8c9a8"), 0.26, 5.0, 24.0)
