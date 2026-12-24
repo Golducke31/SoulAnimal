@@ -417,6 +417,28 @@ func _initialize() -> void:
 	_check(player.z_index == 0 and is_equal_approx(player.position.y, ground_y), "El z_index/Y-sort cambió con la altura")
 	_check(apex_anim_frame == 2 or apex_anim_frame == 1, "El salto no usó la tira aérea jump_side (frame %d)" % apex_anim_frame)
 	_check(not player.en_el_aire and is_zero_approx(player.z_height), "Haniko no aterrizó")
+	_check(game.coyote_timer > 0.0, "Fase 5: no se activó coyote time al aterrizar")
+	# Fase 5: jump-cut — soltar Espacio en ascenso acorta el ápice del salto.
+	# En headless no hay input activo, así que un salto from_input=true corta
+	# el ascenso en el primer fotograma exactly como al soltar la tecla.
+	game._start_jump(Vector2.ZERO, false, true)
+	var cut_apex := 0.0
+	var cut_seen := false
+	var guard_t := 0.0
+	while player.en_el_aire and guard_t < 2.0:
+		_manual_frame(game, dt)
+		guard_t += dt
+		cut_apex = maxf(cut_apex, player.z_height)
+		cut_seen = cut_seen or game.jump_cut_applied
+	_check(cut_seen, "Fase 5: no se aplicó jump-cut con input real")
+	_check(cut_apex < apex_z * 0.85, "Fase 5: jump-cut no acortó el salto (%.1f vs %.1f)" % [cut_apex, apex_z])
+	_check(game.coyote_timer >= 0.0, "Fase 5: coyote_timer negativo")
+	# Cámara: anticipación hacia la dirección de marcha (sin pulsar teclas).
+	player.motion = Vector2(300.0, 0.0)
+	for _i: int in 20:
+		game._update_camera(dt)
+	_check(game.camera_look_offset > 5.0, "Fase 5: la cámara no anticipó la marcha (%.2f)" % game.camera_look_offset)
+	player.motion = Vector2.ZERO
 	_check(player.visual_squash.x > 1.05 and player.visual_squash.y < 0.95, "El aterrizaje no aplicó squash & stretch (1.18, 0.82)")
 	# Tras el aterrizaje la escala vuelve a su tamaño base.
 	for _i: int in 30:

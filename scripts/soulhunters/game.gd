@@ -22,6 +22,11 @@ const VEL_SALTO := 540.0
 const GRAVEDAD_SALTO := 1800.0
 const AIRE_CONTROL := 0.75        # control aéreo parcial con WASD
 const JUMP_BUFFER := 0.12         # colchón de input para saltar al aterrizar
+# Fase 5 — pulido de fluidez (game feel).
+const COYOTE_TIME := 0.10         # salto permitido poco después de dejar el suelo
+const JUMP_CUT_MULT := 0.45       # soltar Espacio acorta el ascenso (variable jump height)
+const CAMERA_LOOKAHEAD := 0.16    # anticipación de cámara hacia la dirección de marcha
+const CAMERA_LOOKAHEAD_MAX := 46.0
 const ATTACK_BUFFER := 0.15       # colchón de input para J / cadena
 const DASH_BUFFER := 0.12         # colchón de input para Ctrl al aterrizar
 const HANG_TIME := 0.10           # hang-time del tajo aéreo
@@ -168,6 +173,10 @@ var player_moving: bool = false
 
 # --- Estado de salto, ataque aéreo y pulido de combate -----------------------
 var jump_buffer: float = 0.0
+var coyote_timer: float = 0.0      # Fase 5: gracia de salto tras dejar el suelo
+var jump_cut_applied: bool = false # Fase 5: soltar Espacio acorta el ascenso una vez
+var jump_from_input: bool = false  # Fase 5: solo corta el salto iniciado por input real
+var camera_look_offset: float = 0.0
 var attack_buffer: float = 0.0
 var dash_buffer: float = 0.0
 var especial_buffer: float = 0.0
@@ -1188,8 +1197,8 @@ func _build_hud() -> void:
 	hint_back.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(hint_back)
 	hints_label = _label(
-		"WASD caminar  ·  Shift correr  ·  Ctrl esquivar  ·  J atacar  ·  I equipo\n" \
-		+ "Espacio saltar (J aire: ataque/picada)  ·  K/L habilidad  ·  U especial  ·  combate continuo",
+		"WASD caminar  ·  Shift correr  ·  Ctrl esquivar  ·  J atacar  ·  H+J fuerte  ·  I equipo\n" \
+		+ "Espacio saltar (J aire: ataque/picada)  ·  K/L habilidad  ·  F guardia  ·  U especial",
 		13,
 		Color("efe2c4")
 	)
@@ -1564,6 +1573,11 @@ func _process(delta: float) -> void:
 			especial_buffer = 0.15
 		_refresh_hud()
 		return
+	# Fase 5: coyote time — ventana de gracia tras dejar el suelo.
+	if player.en_el_aire:
+		coyote_timer = maxf(0.0, coyote_timer - delta)
+	else:
+		coyote_timer = COYOTE_TIME
 	attack_cd = maxf(0.0, attack_cd - delta)
 	innate_cd = maxf(0.0, innate_cd - delta)
 	weapon_cd = maxf(0.0, weapon_cd - delta)
@@ -1729,7 +1743,7 @@ func _handle_input(delta: float) -> void:
 					if ability_machine != null:
 						ability_machine.set_state(salto_alto.state_id)
 						ability_machine.ability_triggered.emit(salto_alto.id, salto_alto.display_name)
-			_start_jump(direction, high_jump)
+			_start_jump(direction, high_jump, true)
 		elif can_act and dash_buffer > 0.0 and dash_cd <= 0.0:
 			dash_buffer = 0.0
 			_cancel_for_new_action()
@@ -2355,9 +2369,14 @@ func _cancel_for_new_action() -> void:
 		_cancel_weapon_skill()
 
 
-func _start_jump(direction: Vector2, high_jump: bool = false) -> void:
-	if player == null or not is_instance_valid(player) or player.en_el_aire:
+func _start_jump(direction: Vector2, high_jump: bool = false, from_input: bool = false) -> void:
+	if player == null or not is_instance_valid(player):
 		return
+	if player.en_el_aire and not (from_input and coyote_timer > 0.0):
+		return
+	coyote_timer = 0.0
+	jump_from_input = from_input
+	jump_cut_applied = false
 	player.en_el_aire = true
 	player.z_height = maxf(player.z_height, 0.5)
 	# Fase 3: Salto Alto eleva la velocidad inicial (~1.35x, ápice ~1.8x).
@@ -2400,6 +2419,11 @@ func _update_jump_physics(delta: float) -> void:
 		hang_timer = maxf(0.0, hang_timer - delta)
 		player.z_vel = 0.0
 	else:
+		# Fase 5: jump-cut — soltar Espacio durante el ascenso acorta el salto.
+		if jump_from_input and not jump_cut_applied and player.z_vel > 0.0 \
+				and not Input.is_action_pressed("salto"):
+			player.z_vel *= JUMP_CUT_MULT
+			jump_cut_applied = true
 		player.z_vel -= GRAVEDAD_SALTO * delta
 		player.z_height += player.z_vel * delta
 	# Tira jump_side: 0 despegue, 1 ascenso, 2 ápice/caída, 3 aterrizaje.
@@ -2427,6 +2451,9 @@ func _land_from_air() -> void:
 	player.z_height = 0.0
 	player.z_vel = 0.0
 	player.en_el_aire = false
+	coyote_timer = COYOTE_TIME
+	jump_from_input = false
+	jump_cut_applied = false
 	air_dive_active = false
 	hang_timer = 0.0
 	takeoff_anim_timer = 0.0
@@ -2761,7 +2788,10 @@ func _circle_player(enemy: SHActor, diff: Vector2, dist: float, sep: Vector2, de
 
 
 func _update_camera(delta: float) -> void:
-	var target := player.position
+	# Fase 5: anticipación suave de cámara hacia la dirección de marcha.
+	var desired_look := clampf(player.motion.x * CAMERA_LOOKAHEAD, -CAMERA_LOOKAHEAD_MAX, CAMERA_LOOKAHEAD_MAX)
+	camera_look_offset = lerpf(camera_look_offset, desired_look, clampf(delta * 6.0, 0.0, 1.0))
+	var target := player.position + Vector2(camera_look_offset, 0.0)
 	# La viñeta de la especial sigue al centro real de la vista (con límites).
 	if special_vignette != null:
 		var half := Vector2(640.0, 360.0)

@@ -488,6 +488,21 @@ func _capture_scene(game: Node2D, scene: String, capture_path: String) -> void:
 				game.build.stats.level, game.build.stats.unspent_points, str(game.stats_panel.visible)
 			])
 			await _snap(capture_path)
+		"fase5_gamefeel":
+			# Salto real + anticipación de cámara + Hitbox de ataque en un solo plano.
+			game._start_jump(Vector2.RIGHT, false, true)
+			for _i: int in 8:
+				game._update_jump_physics(1.0 / 60.0)
+				game._update_camera(1.0 / 60.0)
+			game.player.motion = Vector2(260.0, 0.0)
+			for _i: int in 12:
+				game._update_camera(1.0 / 60.0)
+			paused = true
+			print("[scene] fase5_gamefeel z=%.1f look=%.1f coyote=%.2f cut=%s body=%s" % [
+				game.player.z_height, game.camera_look_offset, game.coyote_timer,
+				str(game.jump_cut_applied), str(game.player is CharacterBody2D)
+			])
+			await _snap(capture_path)
 		_:
 			push_error("SH_CAPTURE_SCENE desconocido: " + scene)
 			paused = false
