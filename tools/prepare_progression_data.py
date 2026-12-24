@@ -139,6 +139,31 @@ def ability(aid, display, slot, kind, action, state_id, combine_with, combined_i
     write(ROOT / "data" / "abilities" / f"{aid}.tres", t)
 
 
+# Fase 4: una ST por clase de arma, con requisitos de weapon_xp + ability_xp.
+# (st_id, display, WeaponClass enum, req_weapon_xp, req_ability_id, req_ability_xp, description)
+ST_ENTRIES = [
+    ("st_iai_del_alba", "Iai del Alba", 0, 10, "embestida_de_colmillo", 5, "Estocada relámpago de espada"),
+    ("st_filo_del_crepusculo", "Filo del Crepúsculo", 1, 10, "embestida_de_colmillo", 5, "Tajo de espada a dos manos"),
+    ("st_henderrocas", "Henderrocas", 2, 12, "guardia_de_raiz", 4, "Hachazo que parte la tierra"),
+    ("st_terremoto", "Terremoto", 3, 14, "guardia_de_raiz", 6, "Golpe sísmico de hacha pesada"),
+    ("st_corazon_de_piedra", "Corazón de Piedra", 4, 12, "guardia_de_raiz", 6, "Martillazo con aura de jade"),
+    ("st_aguja_de_la_cascada", "Aguja de la Cascada", 5, 10, "embestida_de_colmillo", 6, "Lanza perforante con estela de agua"),
+    ("st_susurro_de_musgo", "Susurro de Musgo", 6, 10, "retirada_del_zorro", 4, "Espiral de esporas del bastón"),
+    ("st_puno_del_trueno", "Puño del Trueno", 7, 14, "agacharse", 5, "Gancho de puños con chispa coral"),
+    ("st_orbita_de_chispas", "Órbita de Chispas", 8, 12, "salto_alto", 6, "Mangual en órbita de brasas"),
+    ("st_sombra_gemela", "Sombra Gemela", 9, 10, "retirada_del_zorro", 6, "Daga con afterimage desdoblado"),
+    ("st_lluvia_de_saetas", "Lluvia de Saetas", 10, 12, "salto_alto", 4, "Abanico de flechas luminosas"),
+]
+
+
+def st_unlock(st_id, display, cls_enum, req_wxp, req_aid, req_axp, desc):
+    t = res_header("SHSTData", "st_data.gd")
+    t += f'id = "{st_id}"\ndisplay_name = "{display}"\nweapon_class = {cls_enum}\n'
+    t += f'req_weapon_xp = {req_wxp}\nreq_ability_id = "{req_aid}"\nreq_ability_xp = {req_axp}\n'
+    t += f'description = "{desc}"\n'
+    write(ROOT / "data" / "st" / f"{st_id}.tres", t)
+
+
 def loot(name, guaranteed, entries):
     # entries: list of (item_id, weight, min, max, xp)
     steps = 2 + len(entries)
@@ -180,6 +205,10 @@ def main():
     # Fase 3: habilidades equipables y combinaciones.
     for entry in ABILITIES:
         ability(*entry)
+
+    # Fase 4: ST desbloqueables por weapon_xp + ability_xp.
+    for entry in ST_ENTRIES:
+        st_unlock(*entry)
 
     loot("rabbit_loot", 8, [("xp_crystal", 10, 1, 2, 6), ("rare_shard", 2, 1, 1, 14)])
     loot("boar_loot", 14, [("xp_crystal", 10, 2, 3, 8), ("rare_shard", 3, 1, 1, 20)])

@@ -268,6 +268,38 @@ func _initialize() -> void:
 	player.hp = player.max_hp
 	am.set_state("idle")
 	_check(game.current_weapon_data != null, "No se cargó SHWeaponData del arma equipada")
+	# Fase 4: ST desbloqueables por weapon_xp + ability_xp, y Land Creation.
+	_check(SHSTData.all().size() == 11, "Deben existir 11 ST desbloqueables (%d)" % SHSTData.all().size())
+	state.reset_progress()
+	var espada_st: SHSTData = null
+	for st: SHSTData in SHSTData.all():
+		if st.id == "st_iai_del_alba":
+			espada_st = st
+	_check(espada_st != null, "Falta st_iai_del_alba")
+	_check(not espada_st.is_unlocked(state.data["weapon_xp"], state.data["ability_xp"]), "La ST no debe estar desbloqueada al inicio")
+	# 10 combates con espada + Embestida de Colmillo -> desbloquea Iai del Alba.
+	game.current_weapon_data = SHWeaponData.for_class(SHWeaponData.WeaponClass.ESPADA)
+	var just_unlocked: Array[String] = []
+	for _i: int in 10:
+		just_unlocked = state.record_combat_end(SHWeaponData.WeaponClass.ESPADA, ["embestida_de_colmillo", "tajo_de_la_cazadora"])
+	_check(just_unlocked.has("st_iai_del_alba"), " weapon_xp/ability_xp no desbloqueó Iai del Alba (%s)" % str(just_unlocked))
+	_check(state.weapon_xp("espada") >= 10 and state.ability_xp("embestida_de_colmillo") >= 5, "Contadores de uso incorrectos")
+	_check((state.data.get("unlocked_st", []) as Array).has("st_iai_del_alba"), "La ST no quedó persistida en unlocked_st")
+	# Land Creation: parcelas editables y adds/clona.
+	var lm: SHLandManager = game.land_manager
+	_check(lm != null and lm.plot_count() == SHData.ZONES.size(), "Faltan parcelas por defecto en LandManager")
+	var base_plot: SHLandPlot = lm.current_plot()
+	_check(base_plot != null and base_plot.biome == SHLandPlot.Biome.PRADERA, "La primera parcela no es PRADERA")
+	var custom := SHLandPlot.new()
+	custom.id = "land_prueba"
+	custom.display_name = "Pradera de Prueba"
+	var added: SHLandPlot = lm.add_plot(custom, 0)
+	_check(added != null and lm.plot_count() == SHData.ZONES.size() + 1, "No se pudo añadir una parcela clonada")
+	_check(added.backdrop == base_plot.backdrop and added.walk_rects.size() == base_plot.walk_rects.size(), "La parcela clonada no heredó el bioma base")
+	_check(lm.select(1) == lm.plots[1], "No se pudo seleccionar una parcela")
+	state.reset_progress()
+	game._apply_weapon_visuals()
+	print("stage: st-unlock-land-ok st=%s lands=%d" % [str(just_unlocked), lm.plot_count()])
 	_check(game.weapon_class_data != null, "No se cargó la clase del arma equipada")
 	_check(player.weapon_data != null, "SHActor no recibió weapon_data")
 	player.deactivate_hitbox()

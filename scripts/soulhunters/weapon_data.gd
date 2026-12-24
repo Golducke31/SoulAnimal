@@ -89,6 +89,10 @@ static func _class_key(cls: WeaponClass) -> String:
 	return "daga"
 
 
+static func class_key(cls: WeaponClass) -> String:
+	return _class_key(cls)
+
+
 func combo_steps(heavy: bool) -> Array[SHComboStep]:
 	return strong_combo if heavy and not strong_combo.is_empty() else weak_combo
 

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SHSTData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/st_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "st_lluvia_de_saetas"
+display_name = "Lluvia de Saetas"
+weapon_class = 10
+req_weapon_xp = 12
+req_ability_id = "salto_alto"
+req_ability_xp = 4
+description = "Abanico de flechas luminosas"

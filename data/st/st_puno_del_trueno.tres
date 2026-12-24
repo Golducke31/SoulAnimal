@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SHSTData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/st_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "st_puno_del_trueno"
+display_name = "Puño del Trueno"
+weapon_class = 7
+req_weapon_xp = 14
+req_ability_id = "agacharse"
+req_ability_xp = 5
+description = "Gancho de puños con chispa coral"

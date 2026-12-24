@@ -91,6 +91,7 @@ var current_weapon_data: SHWeaponData = null
 var weapon_class_data: SHWeaponData = null
 var ability_machine: SHAbilityStateMachine = null
 var guard_active: bool = false
+var land_manager: SHLandManager = null
 var director: SHEncounterDirector = null
 var sfx: SHSfxManager = null
 var stats_panel: SHStatsPanel = null
@@ -328,6 +329,10 @@ func _init_progression() -> void:
 		if stats_panel != null and stats_panel.visible:
 			stats_panel.refresh()
 	)
+	# Fase 4: parcelas editables de Land Creation.
+	land_manager = SHLandManager.new()
+	land_manager.name = "LandManager"
+	add_child(land_manager)
 
 
 func _build_stats_and_victory(root: Control) -> void:
@@ -463,8 +468,30 @@ func on_wave_cleared(zone_index: int, wave_index: int) -> void:
 	_spawn_fx(player.position + Vector2(0, -60), "ring", Color("7fe5cf"), 0.4, 10.0, 60.0)
 
 
+## Fase 4: al cerrar un combate suma +1 al uso de la clase de arma y de las
+## dos Abilities equipadas; si se desbloquea una ST, avisa con banner y sonido.
+func _notify_combat_end_for_st() -> void:
+	if current_weapon_data == null or ability_machine == null:
+		return
+	var ability_ids: Array = []
+	if ability_machine.slot_a != null:
+		ability_ids.append(ability_machine.slot_a.id)
+	if ability_machine.slot_b != null:
+		ability_ids.append(ability_machine.slot_b.id)
+	var unlocked: Array[String] = SHState.record_combat_end(current_weapon_data.weapon_class, ability_ids)
+	for st_id: String in unlocked:
+		var name := SHState.st_display_name(st_id)
+		_show_banner("Técnica Especial aprendida: %s" % name, 2.6)
+		play_sfx("level_up")
+		if player != null and is_instance_valid(player):
+			_spawn_fx(player.position + Vector2(0.0, -50.0), "ring", Color("7fe5cf"), 0.6, 12.0, 95.0)
+		if stats_panel != null and stats_panel.visible:
+			stats_panel.refresh()
+
+
 func on_encounter_cleared(zone_index: int) -> void:
 	_show_banner("Zona despejada. El claro queda en calma.", 2.0)
+	_notify_combat_end_for_st()
 
 
 func _spawn_loot(actor: SHActor) -> void:
@@ -3588,6 +3615,7 @@ func on_boss_defeated(guardian: Node) -> void:
 	kills += 1
 	SHState.record_kill()
 	SHState.save()
+	_notify_combat_end_for_st()
 	_spawn_hit_burst(guardian.position + Vector2(0, -60), true)
 	# La barra del Guardián se apaga con calma mientras su cuerpo se purifica.
 	if boss_hud != null:

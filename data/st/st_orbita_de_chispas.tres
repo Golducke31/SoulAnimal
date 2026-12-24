@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SHSTData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/st_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "st_orbita_de_chispas"
+display_name = "Órbita de Chispas"
+weapon_class = 8
+req_weapon_xp = 12
+req_ability_id = "salto_alto"
+req_ability_xp = 6
+description = "Mangual en órbita de brasas"

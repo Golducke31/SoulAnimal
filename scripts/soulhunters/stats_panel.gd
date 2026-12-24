@@ -18,6 +18,7 @@ var _attr_buttons: Dictionary = {}
 var _derived: Label
 var _weapon: Label
 var _abilities: Label
+var _st_progress: Label
 
 
 func _ready() -> void:
@@ -84,6 +85,9 @@ func _ready() -> void:
 	_abilities = _label("", 14, Color("2e6b5e"))
 	_abilities.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_abilities)
+	_st_progress = _label("", 13, Color("7a4a22"))
+	_st_progress.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(_st_progress)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	col.add_child(row)
@@ -141,3 +145,21 @@ func refresh() -> void:
 		_abilities.text = "Abilities: A=%s · B=%s  |  Estado: %s  |  Combos: %s\nH+J ataque fuerte · F guardia · S+Espacio Salto Alto" % [
 			a_name, b_name, am.current_state, combo_txt
 		]
+	# Fase 4: progreso de desbloqueo de ST y parcelas de Land Creation.
+	var wd: SHWeaponData = game.get("current_weapon_data")
+	var lm: SHLandManager = game.get("land_manager")
+	if wd != null:
+		var key := SHWeaponData.class_key(wd.weapon_class)
+		var st_for_class := SHSTData.all().filter(func(s: SHSTData) -> bool: return s.weapon_class == wd.weapon_class)
+		var st_line := "sin ST configurada"
+		if not st_for_class.is_empty():
+			var target: SHSTData = st_for_class[0]
+			var have_w := SHState.weapon_xp(key)
+			var have_a := SHState.ability_xp(target.req_ability_id)
+			var learned := (SHState.data.get("unlocked_st", []) as Array).has(target.id)
+			st_line = "%s %s · arma %d/%d · %s %d/%d" % [
+				target.display_name, "(aprendida)" if learned else "",
+				have_w, target.req_weapon_xp, target.req_ability_id, have_a, target.req_ability_xp,
+			]
+		var land_txt := "%d parcelas" % lm.plot_count() if lm != null else "—"
+		_st_progress.text = "ST: %s\nTierras: %s" % [st_line, land_txt]

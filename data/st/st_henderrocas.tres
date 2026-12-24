@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SHSTData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soulhunters/st_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "st_henderrocas"
+display_name = "Henderrocas"
+weapon_class = 2
+req_weapon_xp = 12
+req_ability_id = "guardia_de_raiz"
+req_ability_xp = 4
+description = "Hachazo que parte la tierra"

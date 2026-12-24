@@ -6,7 +6,7 @@ extends Node
 
 const SAVE_PATH := "user://soulhunters_save.json"
 const TEMP_PATH := "user://soulhunters_save.tmp"
-const VERSION := 3
+const VERSION := 4
 
 var data: Dictionary = {}
 
@@ -24,6 +24,9 @@ func _default_data() -> Dictionary:
 		"kills": 0,
 		"zone": 0,
 		"lore_seen": false,
+		"weapon_xp": {},      # Fase 4: uso por clase de arma (class_key -> xp)
+		"ability_xp": {},     # Fase 4: uso por habilidad (ability_id -> xp)
+		"unlocked_st": [],    # Fase 4: ST aprendidas
 	}
 
 
@@ -59,6 +62,13 @@ func _load() -> void:
 	var build: Variant = candidate.get("build", {})
 	if build is Dictionary and not (build as Dictionary).is_empty():
 		data["build"] = build
+	for key: String in ["weapon_xp", "ability_xp"]:
+		var src: Variant = candidate.get(key, {})
+		if src is Dictionary:
+			data[key] = src
+	var st: Variant = candidate.get("unlocked_st", [])
+	if st is Array:
+		data["unlocked_st"] = st
 
 
 func save() -> void:
@@ -139,3 +149,50 @@ func record_kill() -> void:
 func set_zone(zone: int) -> void:
 	data.zone = clampi(zone, 0, SHData.ZONES.size() - 1)
 	save()
+
+
+## Fase 4: se llama al terminar un combate/encuentro. Suma +1 al contador de
+## uso de la clase de arma equipada y de las dos Abilities equipadas, y
+## devuelve las ST recién desbloqueadas (tabla de requisitos).
+func record_combat_end(weapon_class: SHWeaponData.WeaponClass, ability_ids: Array) -> Array[String]:
+	var wx: Dictionary = data.get("weapon_xp", {})
+	var ax: Dictionary = data.get("ability_xp", {})
+	var key := SHWeaponData.class_key(weapon_class)
+	wx[key] = int(wx.get(key, 0)) + 1
+	for aid: String in ability_ids:
+		if aid.is_empty():
+			continue
+		ax[aid] = int(ax.get(aid, 0)) + 1
+	data["weapon_xp"] = wx
+	data["ability_xp"] = ax
+	return check_st_unlocks()
+
+
+func check_st_unlocks() -> Array[String]:
+	var unlocked: Array = data.get("unlocked_st", [])
+	var new_st: Array[String] = []
+	for st: SHSTData in SHSTData.all():
+		if unlocked.has(st.id):
+			continue
+		if st.is_unlocked(data.get("weapon_xp", {}), data.get("ability_xp", {})):
+			unlocked.append(st.id)
+			new_st.append(st.id)
+	data["unlocked_st"] = unlocked
+	if not new_st.is_empty():
+		save()
+	return new_st
+
+
+func weapon_xp(class_key: String) -> int:
+	return int((data.get("weapon_xp", {}) as Dictionary).get(class_key, 0))
+
+
+func ability_xp(ability_id: String) -> int:
+	return int((data.get("ability_xp", {}) as Dictionary).get(ability_id, 0))
+
+
+func st_display_name(st_id: String) -> String:
+	for st: SHSTData in SHSTData.all():
+		if st.id == st_id:
+			return st.display_name
+	return st_id
