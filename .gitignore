@@ -1,7 +1,13 @@
 .godot/
 dist/
 node_modules/
+.workbuddy-ai/backups/
+.workbuddy-ai/memory/*.log
+ai-studio-web/dist/
+ai-studio-web/node_modules/
 .manus-logs/
+# Generated import sidecars for reference screenshots should not be tracked
+tools/shots/**/*.import
 # --- injected at scaffold time (see gitignore.project in the template) ---
 /assets/**/*.png
 /assets/**/*.jpg
